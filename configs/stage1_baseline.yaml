@@ -8,7 +8,7 @@ imgsz: 640
 epochs: 200
 patience: 50                   # early stopping memakai valid fold
 batch: 16                      # kalau CUDA out of memory, turunkan jadi 8
-workers: 4                     # di Windows, turunkan ke 2 atau 0 kalau training macet
+workers: 2                     # di Windows, turunkan ke 2 atau 0 kalau training macet
 seed: 0
 eval_conf: 0.001               # ambang untuk menghitung mAP; pemilihan ambang operasional dilakukan terpisah
 eval_iou: 0.7

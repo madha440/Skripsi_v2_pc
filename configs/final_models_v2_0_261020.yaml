@@ -1,0 +1,100 @@
+# Model final skripsi v2, iterasi 0 — ditetapkan 2026-10-20
+# Jangan ubah file ini setelah evaluasi bersama (compare_architectures.py) dijalankan.
+# Kalau ada perubahan atas masukan pembimbing, buat salinan baru dengan tanggal baru.
+
+# --------------------------------------------------------------------------
+# Stage 1 — deteksi dan segmentasi satu kelas ("sel")
+# --------------------------------------------------------------------------
+stage1:
+  config:  configs/stage1_baseline.yaml
+  run:     runs/stage1/baseline_640_s0
+  model:   yolo11n-seg.pt
+  imgsz:   640
+  seed:    0
+  note:    >
+    Dipakai untuk kedua seed evaluasi (Stage 2 seed 0 dan 1 sama-sama
+    memakai Stage 1 seed 0, karena Stage 1 hasilnya stabil antar fold
+    dan tidak ada seed Stage 1 kedua yang dilatih).
+
+# --------------------------------------------------------------------------
+# Stage 2 — klasifikasi 13 kelas dari crop jendela tetap
+# --------------------------------------------------------------------------
+stage2:
+  config:  configs/stage2_inp224_ls01.yaml   # input 224, label_smoothing 0.1, weight_decay 0.05
+  seeds:
+    - run:   runs/stage2/gtjitter_w96_s224_ls01_s0
+      seed:  0
+    - run:   runs/stage2/gtjitter_w96_s224_ls01_s1
+      seed:  1
+  backbone:     MobileNetV3-Small (pretrained ImageNet)
+  window:       96    # piksel pada gambar 640
+  input_size:   224
+  jitter:       0.15
+  epochs_max:   40
+  patience:     10
+  note:  >
+    Konfigurasi terbaik dari ablation round 1 (input 128 baseline) dan
+    round 2 (input 160, 224, 224+ls01, 224 seed1). Macro-F1 pooled
+    3 seed: 0.650 ± 0.003.
+
+# --------------------------------------------------------------------------
+# Single-stage MTL — YOLO11n-seg 13 kelas + cabang klasifikasi diperkuat
+# --------------------------------------------------------------------------
+single_stage:
+  config:  configs/single_stage_mtl.yaml
+  seeds:
+    - run:   runs/single_stage/mtl_head_wloss_640_s0
+      seed:  0
+    - run:   runs/single_stage/mtl_head_wloss_640_s1
+      seed:  1
+  model:        yolo11n-seg.pt
+  imgsz:        640
+  cls_mode:     extend          # blok residual identitas pada cabang klasifikasi
+  cls_attention: false
+  weighted_loss: true
+  class_weight_power: 0.5
+  epochs_max:   200
+  patience:     50
+  note:  >
+    Mask mAP50 rata-rata 2 seed: 0.594. Cabang klasifikasi diperkuat
+    dengan blok residual Conv 3x3 berinisialisasi identitas; weighted BCE
+    pos_weight = (n_maks/n)^0.5 per kelas per fold.
+
+# --------------------------------------------------------------------------
+# Evaluasi bersama (protokol tunggal untuk kedua arsitektur)
+# --------------------------------------------------------------------------
+compare:
+  script:   src/eval/compare_architectures.py
+  configs:
+    - configs/compare_s0.yaml
+    - configs/compare_s1.yaml
+  iou_match:  0.5
+  bootstrap:  1000
+  results:
+    - results/compare/compare_s0_summary.csv
+    - results/compare/compare_s0_perclass.csv
+    - results/compare/compare_s0_perfold.csv
+    - results/compare/compare_s1_summary.csv
+    - results/compare/compare_s1_perclass.csv
+    - results/compare/compare_s1_perfold.csv
+  key_findings:
+    e2e_macro_f1_two_stage:   "0.612 / 0.614  (seed 0 / seed 1)"
+    e2e_macro_f1_single:      "0.532 / 0.544  (seed 0 / seed 1)"
+    cls_macro_f1_two_stage:   "0.693 / 0.681"
+    cls_macro_f1_single:      "0.594 / 0.618"
+    det_f1_two_stage:         "0.906 / 0.919"
+    det_f1_single:            "0.906 / 0.896"
+    note: >
+      Kedua arsitektur melokalisasi sel dengan kemampuan yang hampir setara
+      (det F1 ~0.90), tetapi two-stage mengklasifikasi morfologi secara
+      konsisten lebih baik di kedua seed (CI selisih e2e macro-F1 tidak
+      menyentuh nol, P=1.000). Keunggulan terbesar pada Macrocyte,
+      Burr, Hypochromia, dan Teardrop.
+
+# --------------------------------------------------------------------------
+# Langkah berikutnya setelah file ini ditetapkan
+# --------------------------------------------------------------------------
+next_steps:
+  - Kuantisasi INT8 / FP16 dan ekspor TensorRT (Stage 1 dan single-stage)
+  - Benchmark di Jetson Orin Nano: FPS, RAM, daya, energi per frame
+  - Penulisan Bab 4 (Hasil) dan Bab 5 (Pembahasan)
