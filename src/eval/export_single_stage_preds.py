@@ -77,6 +77,10 @@ def main():
 
     import torch
     from ultralytics import YOLO
+    from ultralytics.engine.results import Results
+
+    def to_np(x):
+        return x.cpu().numpy() if isinstance(x, torch.Tensor) else np.asarray(x)
 
     cfg = yaml.safe_load(open(ROOT / args.config))
     name = cfg["name"]
@@ -103,13 +107,14 @@ def main():
             agnostic_nms=cfg.get("single_agnostic_nms", True),
             verbose=False, stream=True,
         ):
+            assert isinstance(r, Results)
             path = Path(r.path)
             gt_cls, gt_masks = load_gt(path, r.orig_shape)
-            if r.masks is None or len(r.boxes) == 0:
+            if r.masks is None or r.boxes is None or len(r.boxes) == 0:
                 continue
-            pred_masks = r.masks.data.cpu().numpy().astype(np.uint8)
-            pred_cls = r.boxes.cls.cpu().numpy().astype(int)
-            pred_conf = r.boxes.conf.cpu().numpy()
+            pred_masks = to_np(r.masks.data).astype(np.uint8)
+            pred_cls = to_np(r.boxes.cls).astype(int)
+            pred_conf = to_np(r.boxes.conf)
             iou = mask_iou_np(pred_masks, gt_masks)
             order = np.argsort(-pred_conf)
             iou_sorted = iou[order]

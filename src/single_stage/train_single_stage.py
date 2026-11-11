@@ -40,7 +40,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-STATE = {"pos_weight": None}  # diisi per fold sebelum training
+STATE: dict[str, list[float] | None] = {"pos_weight": None}  # diisi per fold sebelum training
 
 METRIC_KEYS = {
     "box_P": "metrics/precision(B)",
@@ -100,7 +100,7 @@ def install_weighted_bce():
             print(f"[MTL] pos_weight aktif di loss klasifikasi: min {min(w):.2f}, maks {max(w):.2f}")
 
     L.v8SegmentationLoss.__init__ = patched_init
-    L.v8SegmentationLoss._mtl_patched = True
+    setattr(L.v8SegmentationLoss, "_mtl_patched", True)
 
 
 def add_cls_tower(model, mode, channels, attention):
@@ -135,9 +135,10 @@ def add_cls_tower(model, mode, channels, attention):
             initialize_weights(blk)
             nn.init.zeros_(blk.cv2.bn.weight)  # cabang residual keluar 0 saat awal -> blok = identitas
             nn.init.zeros_(blk.cv2.bn.bias)
-            extra = [blk]
+            extra: list[nn.Module] = [blk]
             if attention:
                 att = ChannelAttention(c3)
+                assert att.fc.bias is not None
                 nn.init.zeros_(att.fc.weight)
                 nn.init.constant_(att.fc.bias, 4.0)  # sigmoid(4) ~ 0.98 -> hampir identitas saat awal
                 extra.append(att)
@@ -252,6 +253,7 @@ def main():
             train_sec = round(time.time() - t0)
 
         best_model = YOLO(str(best))
+        assert isinstance(best_model.model, torch.nn.Module)
         n_params = sum(q.numel() for q in best_model.model.parameters())
         try:
             from ultralytics.utils.torch_utils import get_flops

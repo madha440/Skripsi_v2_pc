@@ -169,7 +169,7 @@ def main():
             im = Image.fromarray(np.ascontiguousarray(crop))
             if self.color is not None:
                 im = self.color(im)
-            im = im.resize((S, S), Image.BILINEAR)
+            im = im.resize((S, S), Image.Resampling.BILINEAR)
             x = np.asarray(im, dtype=np.float32).transpose(2, 0, 1) / 255.0
             x = (x - MEAN) / STD
             return torch.from_numpy(x), cls
@@ -177,7 +177,9 @@ def main():
     def build_model(n_classes):
         weights = torchvision.models.MobileNet_V3_Small_Weights.IMAGENET1K_V1 if cfg.get("pretrained", True) else None
         m = torchvision.models.mobilenet_v3_small(weights=weights)
-        m.classifier[3] = nn.Linear(m.classifier[3].in_features, n_classes)
+        last = m.classifier[3]
+        assert isinstance(last, nn.Linear)
+        m.classifier[3] = nn.Linear(last.in_features, n_classes)
         return m
 
     @torch.no_grad()
@@ -245,7 +247,7 @@ def main():
                                        label_smoothing=cfg.get("label_smoothing", 0.0))
             opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
             sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"])
-            scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+            scaler = torch.amp.grad_scaler.GradScaler("cuda", enabled=use_amp)
 
             t1 = time.time()
             best_val, best_ep, best_state, bad = -1.0, 0, None, 0
@@ -275,6 +277,7 @@ def main():
                         print(f"[fold {k}] early stopping di epoch {ep} (terbaik epoch {best_ep})")
                         break
             train_sec = round(time.time() - t1)
+            assert best_state is not None, "tidak ada epoch yang selesai (epochs = 0?)"
             model.load_state_dict(best_state)
             torch.save({"state_dict": best_state, "cfg": cfg, "classes": names}, best_pt)
             best_val = round(best_val, 4)
@@ -291,6 +294,9 @@ def main():
             oof_rows.append([k, c[6], c[7], int(yy), int(pp), round(float(pr[pp]), 4)] + [round(float(v), 4) for v in pr])
         pooled_y.append(yt)
         pooled_p.append(pred)
+
+    if names is None:
+        sys.exit("Tidak ada fold yang diproses.")
 
     cols = ["fold", "train_sec", "best_epoch", "val_macro_f1", "acc", "bal_acc", "macro_f1", "weighted_f1"]
     with open(res_dir / f"{name}.csv", "w", newline="") as fh:

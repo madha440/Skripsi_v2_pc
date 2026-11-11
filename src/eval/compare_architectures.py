@@ -47,7 +47,12 @@ MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(3, 1, 1)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(3, 1, 1)
 IOU_THRS = np.linspace(0.5, 0.95, 10)
 ARCHS = ("two_stage", "single_stage")
-_trapz = getattr(np, "trapezoid", None) or np.trapz
+_trapz = np.trapezoid  # np.trapz dihapus di NumPy 2.x
+
+
+def to_np(x):
+    """Tensor (CPU/GPU) atau ndarray -> ndarray."""
+    return x.cpu().numpy() if hasattr(x, "cpu") else np.asarray(x)
 
 
 def git_info():
@@ -113,7 +118,9 @@ class Stage2Clf:
         self.W, self.S, self.dev = ck["cfg"]["window"], ck["cfg"]["input_size"], dev
         self.n = len(ck["classes"])
         m = torchvision.models.mobilenet_v3_small(weights=None)
-        m.classifier[3] = nn.Linear(m.classifier[3].in_features, self.n)
+        last = m.classifier[3]
+        assert isinstance(last, nn.Linear)
+        m.classifier[3] = nn.Linear(last.in_features, self.n)
         m.load_state_dict(ck["state_dict"])
         self.model = m.to(dev).eval()
 
@@ -126,7 +133,7 @@ class Stage2Clf:
         for cx, cy in centers:
             x0, y0 = int(round(cx)) - W // 2 + W, int(round(cy)) - W // 2 + W
             crop = pad[y0:y0 + W, x0:x0 + W]
-            im = Image.fromarray(np.ascontiguousarray(crop)).resize((S, S), Image.BILINEAR)
+            im = Image.fromarray(np.ascontiguousarray(crop)).resize((S, S), Image.Resampling.BILINEAR)
             xs.append((np.asarray(im, dtype=np.float32).transpose(2, 0, 1) / 255.0 - MEAN) / STD)
         if not xs:
             return np.zeros((0, self.n), np.float32)
@@ -141,6 +148,7 @@ class Stage2Clf:
 def run_detector(model_path, paths, cfg, kind, clf, dev):
     """Prediksi semua gambar; simpan hanya matriks IoU mask (P x G), skor, kelas, dan label GT."""
     from ultralytics import YOLO
+    from ultralytics.engine.results import Results
 
     model = YOLO(str(model_path))
     kw = dict(imgsz=cfg["imgsz"], conf=cfg["conf_min"], iou=cfg["nms_iou"], max_det=cfg["max_det"],
@@ -149,19 +157,20 @@ def run_detector(model_path, paths, cfg, kind, clf, dev):
         kw["agnostic_nms"] = cfg.get("single_agnostic_nms", True)
     images = []
     for r in model.predict(source=[str(p) for p in paths], **kw):
+        assert isinstance(r, Results)
         path = Path(r.path)
         gt_cls, gt_masks = load_gt(path, r.orig_shape)
-        if r.masks is None or len(r.boxes) == 0:
+        if r.masks is None or r.boxes is None or len(r.boxes) == 0:
             conf = np.zeros(0, np.float32)
             iou = np.zeros((0, len(gt_cls)), np.float32)
             cls, score = np.zeros(0, int), conf
         else:
-            conf = r.boxes.conf.cpu().numpy()
+            conf = to_np(r.boxes.conf)
             iou = mask_iou(r.masks.data, gt_masks, dev)
             if kind == "single":
-                cls, score = r.boxes.cls.cpu().numpy().astype(int), conf
+                cls, score = to_np(r.boxes.cls).astype(int), conf
             else:
-                xy = r.boxes.xyxy.cpu().numpy()
+                xy = to_np(r.boxes.xyxy)
                 centers = np.stack([(xy[:, 0] + xy[:, 2]) / 2, (xy[:, 1] + xy[:, 3]) / 2], 1)
                 pr = clf.probs(np.asarray(Image.open(path).convert("RGB")), centers)
                 cls, score = pr.argmax(1), conf * pr.max(1)
