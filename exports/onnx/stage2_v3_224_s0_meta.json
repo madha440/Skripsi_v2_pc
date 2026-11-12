@@ -1,0 +1,19 @@
+{
+  "classes": [
+    "Burr",
+    "Eliptocyte",
+    "Hypochromia",
+    "Macrocyte",
+    "Microcyte",
+    "Normal",
+    "Ovalocyte",
+    "Schistocyte",
+    "Spherocyte",
+    "Stomatocyte",
+    "Target",
+    "Teardrop",
+    "Uncategorized"
+  ],
+  "input_size": 224,
+  "window": 96
+}
