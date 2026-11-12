@@ -1,0 +1,20 @@
+# Stage 1: deteksi + segmentasi satu kelas ("sel"), 5-fold CV
+# Simpan sebagai configs/stage1_baseline.yaml
+name: yolo11m_640_s0          # nama eksperimen -> runs/stage1/<name>/ dan results/stage1/<name>.csv
+model: yolo11m-seg.pt          # bobot pretrained, diunduh otomatis
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+epochs: 200
+patience: 50                   # early stopping memakai valid fold
+batch: 16                      # kalau CUDA out of memory, turunkan jadi 8
+workers: 2                     # di Windows, turunkan ke 2 atau 0 kalau training macet
+seed: 0
+eval_conf: 0.001               # ambang untuk menghitung mAP; pemilihan ambang operasional dilakukan terpisah
+eval_iou: 0.7
+
+# Override argumen training Ultralytics. Kosong = semua default (baseline).
+# Contoh untuk ablation nanti (hapus tanda {} lalu isi):
+#   scale: 0.2
+#   close_mosaic: 20
+train_args: {}

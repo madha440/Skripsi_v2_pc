@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-11T17:32:42",
+  "python": "3.12.15",
+  "platform": "Linux-6.5.0-18-generic-x86_64-with-glibc2.39",
+  "config": {
+    "name": "mtl_head_wloss_11m_640_s1",
+    "model": "yolo11m-seg.pt",
+    "folds_dir": "data/chula_v8/folds_vast",
+    "n_folds": 5,
+    "imgsz": 640,
+    "epochs": 200,
+    "patience": 50,
+    "batch": 16,
+    "workers": 16,
+    "seed": 1,
+    "eval_conf": 0.001,
+    "eval_iou": 0.7,
+    "cls_head": true,
+    "cls_mode": "extend",
+    "cls_attention": false,
+    "cls_channels": 128,
+    "weighted_loss": true,
+    "class_weight_power": 0.5,
+    "class_weight_max": 10.0,
+    "train_args": {}
+  },
+  "argv": [
+    "scripts/run_5fold_11m_vast.py",
+    "--batch",
+    "16",
+    "--seed",
+    "1",
+    "--epochs",
+    "200",
+    "--workers",
+    "16",
+    "--name",
+    "mtl_head_wloss_11m_640_s1"
+  ]
+}
