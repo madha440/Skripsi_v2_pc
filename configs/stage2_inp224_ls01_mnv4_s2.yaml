@@ -1,0 +1,26 @@
+# Stage 2: klasifikasi 13 kelas dari crop jendela tetap + jitter pada box GT, 5-fold CV
+# Simpan sebagai configs/stage2_gtjitter.yaml
+name: gtjitter_w96_s224_ls01_mnv4_s2     # -> runs/stage2/<name>/ dan results/stage2/<name>*.csv
+folds_dir: data/chula_v8/folds
+n_folds: 5
+
+# Input
+window: 96                     # jendela crop tetap (piksel pada gambar 640); sel terbesar ~56 px + ruang geser
+input_size: 224                # jendela diperbesar seragam ke ukuran ini (224 bisa dicoba sebagai ablation)
+jitter: 0.15                   # geser pusat acak +-15% ukuran box GT saat training
+color_aug: true                # jitter warna ringan (brightness 0.2, saturation 0.15, hue 0.03)
+
+# Model dan optimasi
+pretrained: true               # bobot ImageNet timm (mobilenetv4_conv_small.e2400_r224_in1k)
+backbone: mobilenetv4_conv_small.e2400_r224_in1k   # timm; V3 torchvision = config stage2_inp224_ls01*.yaml
+drop_rate: 0.2                 # dropout sebelum classifier, sama dengan Dropout(0.2) pada head V3 torchvision
+epochs: 40
+patience: 10                   # early stopping pada macro-F1 valid fold
+batch: 128
+lr: 0.001
+weight_decay: 0.05
+label_smoothing: 0.1
+class_weight_power: 0.5        # bobot kelas = 1/frekuensi^0.5 (0 = tanpa bobot, 1 = 1/frekuensi)
+amp: true
+workers: 0                     # 0 paling aman di Windows; naikkan ke 2-4 hanya jika CPU jadi bottleneck
+seed: 2
