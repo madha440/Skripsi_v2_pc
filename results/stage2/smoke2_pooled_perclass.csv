@@ -1,0 +1,14 @@
+kelas,support,precision,recall,f1
+Burr,71,0.6667,0.0282,0.0541
+Eliptocyte,182,0.8923,0.6374,0.7436
+Hypochromia,69,0.237,0.5942,0.3388
+Macrocyte,15,0.3158,0.4,0.3529
+Microcyte,34,0.0,0.0,0.0
+Normal,1071,0.6521,0.8908,0.753
+Ovalocyte,415,0.6749,0.6554,0.665
+Schistocyte,51,0.625,0.098,0.1695
+Spherocyte,442,0.8979,0.4774,0.6233
+Stomatocyte,276,0.7039,0.5942,0.6444
+Target,276,0.8571,0.8043,0.8299
+Teardrop,21,0.0,0.0,0.0
+Uncategorized,13,0.0,0.0,0.0

@@ -1,0 +1,4 @@
+name,acc,bal_acc,macro_f1,weighted_f1
+gtjitter_w96_s224_ls01_s0,0.8288,0.6526,0.6505,0.8274
+gtjitter_w96_s224_ls01_s1,0.8264,0.6666,0.6515,0.8269
+gtjitter_w96_s224_ls01_s2,0.8273,0.6489,0.6468,0.8266
