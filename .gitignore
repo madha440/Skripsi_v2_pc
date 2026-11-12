@@ -7,3 +7,9 @@
 *.engine
 *.cache
 __pycache__/
+*.zip
+*.onnx.data
+.env
+/exports/tmp_dysample_test*/
+/results/single_stage/smoke_*
+/results/single_stage/*_partial.csv

@@ -1,0 +1,21 @@
+# Mengikuti env yang benar-benar dipakai training skripsi: venv C:\Users\user\.virtualenvs\skr_tal_v2
+# (Python 3.11.9). Run baseline single-stage n tercatat di results/single_stage/*_info.json:
+# python 3.11.9, torch 2.11.0+cu128, ultralytics 8.4.177 (venv sekarang berisi ultralytics 8.4.182).
+# torch 2.11.0+cu128 butuh driver NVIDIA yang mendukung CUDA 12.8 (>= 570) di instance vast.ai.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.177
+ultralytics-thop==2.2.2
+numpy==2.4.6
+PyYAML==6.0.3
+opencv-python==5.0.0.93
+pillow==12.3.0
+scipy==1.17.1
+matplotlib==3.11.2
+polars==2.0.0
+psutil==7.2.2
+scikit-learn==1.9.1
+onnx==1.23.2
+onnxruntime==1.31.0
+onnxslim==0.1.98
