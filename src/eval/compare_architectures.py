@@ -117,10 +117,16 @@ class Stage2Clf:
         ck = torch.load(ckpt_path, map_location=dev, weights_only=False)
         self.W, self.S, self.dev = ck["cfg"]["window"], ck["cfg"]["input_size"], dev
         self.n = len(ck["classes"])
-        m = torchvision.models.mobilenet_v3_small(weights=None)
-        last = m.classifier[3]
-        assert isinstance(last, nn.Linear)
-        m.classifier[3] = nn.Linear(last.in_features, self.n)
+        backbone = ck["cfg"].get("backbone")  # tidak ada = MobileNetV3-Small torchvision (semua run Stage 2 lama)
+        if backbone:
+            import timm
+
+            m = timm.create_model(backbone, pretrained=False, num_classes=self.n)
+        else:
+            m = torchvision.models.mobilenet_v3_small(weights=None)
+            last = m.classifier[3]
+            assert isinstance(last, nn.Linear)
+            m.classifier[3] = nn.Linear(last.in_features, self.n)
         m.load_state_dict(ck["state_dict"])
         self.model = m.to(dev).eval()
 
