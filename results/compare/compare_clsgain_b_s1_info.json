@@ -1,0 +1,49 @@
+{
+  "time": "2026-11-12T04:49:39",
+  "config": {
+    "name": "compare_clsgain_b_s1",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "imgsz": 640,
+    "conf_min": 0.01,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "iou_match": 0.5,
+    "single_agnostic_nms": true,
+    "bootstrap": 1000,
+    "seed": 0,
+    "stage1_run": "runs/stage1/baseline_640_s0",
+    "stage2_run": "runs/stage2/gtjitter_w96_s224_ls01_s1",
+    "single_run": "runs/single_stage/mtl_head_wloss_clsgain_b_640_s1"
+  },
+  "git": {
+    "commit": "4563c39bdda065eb57be138f1db913ece07f21c7",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tau": {
+    "two_stage": {
+      "0": 0.35000000000000003,
+      "1": 0.25,
+      "2": 0.35000000000000003,
+      "3": 0.3,
+      "4": 0.3
+    },
+    "single_stage": {
+      "0": 0.55,
+      "1": 0.6000000000000001,
+      "2": 0.5,
+      "3": 0.55,
+      "4": 0.7000000000000001
+    }
+  },
+  "ultralytics": "8.4.177"
+}
