@@ -1,0 +1,14 @@
+GT\prediksi,Burr,Eliptocyte,Hypochromia,Macrocyte,Microcyte,Normal,Ovalocyte,Schistocyte,Spherocyte,Stomatocyte,Target,Teardrop,Uncategorized,tak_terdeteksi,jumlah_GT
+Burr,179,2,0,2,3,52,1,6,35,0,0,0,0,52,332
+Eliptocyte,3,898,0,0,0,1,58,1,0,0,0,10,0,18,989
+Hypochromia,6,0,145,3,2,57,2,5,1,53,53,0,2,62,391
+Macrocyte,0,0,0,62,0,75,2,0,9,1,6,1,0,11,167
+Microcyte,3,0,2,0,55,45,3,5,20,1,4,1,0,45,184
+Normal,86,0,53,55,50,3596,124,10,117,164,34,5,10,611,4915
+Ovalocyte,12,59,6,4,3,84,1259,11,10,10,7,12,4,126,1607
+Schistocyte,10,1,5,0,9,11,25,151,25,3,7,26,0,82,355
+Spherocyte,20,0,2,5,26,54,15,33,1605,8,7,0,2,162,1939
+Stomatocyte,0,1,35,3,0,75,3,5,3,1381,19,1,2,86,1614
+Target,0,0,28,9,0,20,0,8,7,30,1242,6,4,125,1479
+Teardrop,0,12,1,0,1,7,14,18,4,2,7,20,2,30,118
+Uncategorized,0,1,2,0,1,4,2,8,5,1,14,0,3,25,66
