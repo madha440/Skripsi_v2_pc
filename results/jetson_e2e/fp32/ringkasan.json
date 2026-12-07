@@ -1,0 +1,132 @@
+{
+  "tag": "fp32",
+  "backend": "trt",
+  "n_gambar": 33,
+  "reps": 5,
+  "tau": {
+    "two_stage": 0.35,
+    "single_stage": 0.55
+  },
+  "praproses_stage2": "GPU (di dalam engine)",
+  "engine": {
+    "s1": "engines/stage1_c12_b1_fp32.engine",
+    "s2": "engines/stage2_c12_pre_dyn_fp32.engine",
+    "single": "engines/single_c12_b1_fp32.engine"
+  },
+  "arsitektur": {
+    "two_stage": {
+      "latensi_ms_rata": 94.783,
+      "latensi_ms_median": 94.202,
+      "latensi_ms_p95": 123.608,
+      "latensi_ms_maks": 148.534,
+      "FPS_dari_rata": 10.55,
+      "det_per_gambar_rata": 99.7,
+      "tahap_ms_rata": {
+        "pre": 1.987,
+        "s1": 15.719,
+        "nms": 16.417,
+        "mask": 16.128,
+        "crop": 3.421,
+        "s2": 40.938
+      },
+      "kontinu": {
+        "durasi_s": 60.0,
+        "frame": 625,
+        "FPS": 10.41,
+        "FPS_per_menit": [
+          10.41
+        ],
+        "idle": {
+          "n_sampel": 56,
+          "daya_total_mW_rata": 7365,
+          "daya_GPU_mW_rata": 669.71,
+          "suhu_GPU_C_rata": 32.26,
+          "suhu_GPU_C_maks": 35.0,
+          "suhu_CPU_C_rata": 32.86,
+          "suhu_CPU_C_maks": 35.5,
+          "CPU_util_pct_rata": 0.95,
+          "GPU_util_pct_rata": 0,
+          "RAM_MB_rata": 7840.05,
+          "RAM_MB_maks": 7843,
+          "n_sampel_sensor": 298,
+          "GPU_load_pct_rata": 0.0
+        },
+        "kontinu": {
+          "n_sampel": 115,
+          "daya_total_mW_rata": 23709.43,
+          "daya_GPU_mW_rata": 11107.93,
+          "suhu_GPU_C_rata": 38.34,
+          "suhu_GPU_C_maks": 40.5,
+          "suhu_CPU_C_rata": 36.59,
+          "suhu_CPU_C_maks": 39.0,
+          "CPU_util_pct_rata": 12.74,
+          "GPU_util_pct_rata": 53.06,
+          "RAM_MB_rata": 7844,
+          "RAM_MB_maks": 7845,
+          "n_sampel_sensor": 592,
+          "GPU_load_pct_rata": 53.5
+        },
+        "energi_per_frame_mJ": 2277.71,
+        "energi_dinamis_per_frame_mJ": 1570.17
+      },
+      "RSS_proses_puncak_MB": 2655.0
+    },
+    "single_stage": {
+      "latensi_ms_rata": 56.436,
+      "latensi_ms_median": 57.659,
+      "latensi_ms_p95": 68.907,
+      "latensi_ms_maks": 76.763,
+      "FPS_dari_rata": 17.72,
+      "det_per_gambar_rata": 92.9,
+      "tahap_ms_rata": {
+        "pre": 1.962,
+        "s1": 24.643,
+        "nms": 14.801,
+        "mask": 15.037,
+        "crop": 0.0,
+        "s2": 0.0
+      },
+      "kontinu": {
+        "durasi_s": 60.0,
+        "frame": 1072,
+        "FPS": 17.86,
+        "FPS_per_menit": [
+          17.86
+        ],
+        "idle": {
+          "n_sampel": 55,
+          "daya_total_mW_rata": 7460.33,
+          "daya_GPU_mW_rata": 566.44,
+          "suhu_GPU_C_rata": 32.57,
+          "suhu_GPU_C_maks": 34.0,
+          "suhu_CPU_C_rata": 33.4,
+          "suhu_CPU_C_maks": 34.5,
+          "CPU_util_pct_rata": 0.78,
+          "GPU_util_pct_rata": 0,
+          "RAM_MB_rata": 7437,
+          "RAM_MB_maks": 7437,
+          "n_sampel_sensor": 299,
+          "GPU_load_pct_rata": 0.1
+        },
+        "kontinu": {
+          "n_sampel": 115,
+          "daya_total_mW_rata": 13542.57,
+          "daya_GPU_mW_rata": 2949.55,
+          "suhu_GPU_C_rata": 34.66,
+          "suhu_GPU_C_maks": 35.5,
+          "suhu_CPU_C_rata": 35.5,
+          "suhu_CPU_C_maks": 37.5,
+          "CPU_util_pct_rata": 17.73,
+          "GPU_util_pct_rata": 37.44,
+          "RAM_MB_rata": 7446.86,
+          "RAM_MB_maks": 7448,
+          "n_sampel_sensor": 589,
+          "GPU_load_pct_rata": 34.3
+        },
+        "energi_per_frame_mJ": 758.36,
+        "energi_dinamis_per_frame_mJ": 340.59
+      },
+      "RSS_proses_puncak_MB": 2585.9
+    }
+  }
+}
