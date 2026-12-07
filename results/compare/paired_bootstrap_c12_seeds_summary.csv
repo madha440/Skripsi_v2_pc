@@ -1,0 +1,4 @@
+pasangan,delta_s0,delta_s1,delta_rata2_2seed,ci95_bawah_rata2,ci95_atas_rata2,CI_memuat_nol,tanda_sama_di_2_seed
+a. Two-stage baseline - Single-stage baseline,+0.0664,+0.0625,+0.0644,+0.0502,+0.0798,tidak,ya
+b. Single-stage B1 (scale off) - Single-stage baseline,+0.0409,+0.0251,+0.0330,+0.0175,+0.0474,tidak,ya
+c. Two-stage baseline - Single-stage B1 (scale off),+0.0255,+0.0374,+0.0314,+0.0204,+0.0433,tidak,ya

@@ -1,0 +1,6 @@
+skema,seed0,seed1,seed2,mean,SD,n_kelas_bersupport,n_sel
+a. 13 kelas asli,0.6592,0.6617,0.6575,0.6595,0.0021,13,14156
+b. Ovalocyte+Eliptocyte digabung,0.6433,0.6458,0.6419,0.6437,0.002,12,14156
+c. tanpa Uncategorized (sel Uncategorized asli dibuang; prediksi 'Uncategorized' pada sel lain tetap dihitung sebagai salah),0.7116,0.7127,0.7061,0.7101,0.0035,12,14090
+d. (b)+(c),0.6989,0.6999,0.6934,0.6974,0.0035,11,14090
+"c'. tanpa Uncategorized, varian: rata-rata F1 12 kelas dari model 13 kelas (sel tidak dibuang)",0.7094,0.7107,0.704,0.708,0.0035,12,14156

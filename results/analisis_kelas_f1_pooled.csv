@@ -1,0 +1,14 @@
+kelas,n_sel,stage2_V3_F1_pooled_mean3seed,single_n_e2e_F1_mean2seed,two_stage_V3_e2e_F1_mean2seed
+Burr,332,0.7075,0.5261,0.6655
+Eliptocyte,989,0.9319,0.8628,0.8991
+Hypochromia,391,0.5416,0.3958,0.5214
+Macrocyte,167,0.6037,0.2922,0.5983
+Microcyte,184,0.4835,0.334,0.4384
+Normal,4915,0.8535,0.7717,0.7987
+Ovalocyte,1607,0.8176,0.7764,0.785
+Schistocyte,355,0.5823,0.4274,0.4524
+Spherocyte,1939,0.8695,0.7989,0.8175
+Stomatocyte,1614,0.8576,0.7936,0.8218
+Target,1479,0.8931,0.7959,0.8338
+Teardrop,118,0.3544,0.1865,0.308
+Uncategorized,66,0.0768,0.0344,0.0306

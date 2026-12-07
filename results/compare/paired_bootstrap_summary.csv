@@ -1,0 +1,19 @@
+pasangan,seed,delta,ci95_bawah,ci95_atas,apakah_CI_memuat_nol,n_resampel,seed_acak,median_bootstrap
+a. Two-stage V4 - Two-stage V3,0,-0.0023,-0.0171,+0.0124,ya,1000,0,-0.0029
+a. Two-stage V4 - Two-stage V3,1,-0.0089,-0.0207,+0.0034,ya,1000,0,-0.0085
+a. Two-stage V4 - Two-stage V3,rata-rata seed 0 dan 1,-0.0056,-0.0157,+0.0049,ya,1000,0,-0.0057
+b. Single-stage 11m - baseline n,0,+0.0258,+0.0091,+0.0464,tidak,1000,0,+0.0267
+b. Single-stage 11m - baseline n,1,+0.0179,+0.0036,+0.0341,tidak,1000,0,+0.0183
+b. Single-stage 11m - baseline n,rata-rata seed 0 dan 1,+0.0219,+0.0098,+0.0344,tidak,1000,0,+0.0224
+c. cls-gain A (2x) - baseline n,0,+0.0209,+0.0071,+0.0367,tidak,1000,0,+0.0207
+c. cls-gain A (2x) - baseline n,1,+0.0087,-0.0065,+0.0261,ya,1000,0,+0.0084
+c. cls-gain A (2x) - baseline n,rata-rata seed 0 dan 1,+0.0148,+0.0044,+0.0264,tidak,1000,0,+0.0143
+d. CBAM neck - baseline n,0,+0.0142,-0.0017,+0.0299,ya,1000,0,+0.0144
+d. CBAM neck - baseline n,1,-0.0086,-0.0227,+0.0049,ya,1000,0,-0.0082
+d. CBAM neck - baseline n,rata-rata seed 0 dan 1,+0.0028,-0.0082,+0.0132,ya,1000,0,+0.0031
+e. cls-gain B (4x) - baseline n,0,+0.0099,-0.0077,+0.0275,ya,1000,0,+0.0098
+e. cls-gain B (4x) - baseline n,1,-0.0051,-0.0204,+0.0114,ya,1000,0,-0.0046
+e. cls-gain B (4x) - baseline n,rata-rata seed 0 dan 1,+0.0024,-0.0070,+0.0132,ya,1000,0,+0.0023
+f. Two-stage V3 - Single-stage 11m,0,+0.0540,+0.0397,+0.0693,tidak,1000,0,+0.0537
+f. Two-stage V3 - Single-stage 11m,1,+0.0521,+0.0360,+0.0676,tidak,1000,0,+0.0513
+f. Two-stage V3 - Single-stage 11m,rata-rata seed 0 dan 1,+0.0531,+0.0410,+0.0655,tidak,1000,0,+0.0527

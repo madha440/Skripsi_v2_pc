@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-15T00:42:02",
+  "config": {
+    "name": "smoke_c12_s1base",
+    "model": "yolo11n-seg.pt",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "imgsz": 640,
+    "epochs": 2,
+    "patience": 50,
+    "batch": 16,
+    "workers": 2,
+    "seed": 0,
+    "eval_conf": 0.001,
+    "eval_iou": 0.7,
+    "train_args": {}
+  },
+  "git": {
+    "commit": "485e7238eef9afa99cef8b620c65273c3cb6d173",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.177",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}

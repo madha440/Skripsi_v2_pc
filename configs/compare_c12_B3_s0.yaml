@@ -1,0 +1,18 @@
+# 12 kelas (c12), seed 0. Salinan compare_s0.yaml: hanya name dan path run yang berbeda.
+# Evaluasi bersama two-stage vs single-stage (seed 0). Simpan sebagai configs/compare_s0.yaml
+name: compare_c12_B3_s0                  # -> results/compare/compare_c12_B3_s0_*.csv dan runs/compare/compare_c12_B3_s0/
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+conf_min: 0.01                     # ambang confidence minimum prediksi (untuk AP dan pemilihan tau)
+nms_iou: 0.7
+max_det: 300
+iou_match: 0.5                     # ambang IoU mask untuk pencocokan prediksi dengan GT
+single_agnostic_nms: true          # single-stage: satu prediksi per sel (NMS agnostik kelas)
+bootstrap: 1000                    # jumlah sampel ulang gambar untuk interval kepercayaan 95%
+seed: 0
+
+# Model yang dibandingkan (folder run per fold: <folder>/fold_k/...)
+stage1_run: runs/stage1/baseline_640_s0_c12                    # hanya ada seed 0
+stage2_run: runs/stage2/gtjitter_w96_s224_ls01_s0_c12_B3_nocolor
+single_run: runs/single_stage/mtl_head_wloss_640_s0_c12

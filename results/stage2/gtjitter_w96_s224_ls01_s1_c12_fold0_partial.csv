@@ -1,0 +1,2 @@
+fold,train_sec,best_epoch,val_macro_f1,acc,bal_acc,macro_f1,weighted_f1
+0,607,19,0.7159,0.8478,0.7117,0.709,0.8482

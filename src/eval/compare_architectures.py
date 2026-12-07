@@ -422,8 +422,8 @@ def main():
         return float(v.mean()), float(v.std(ddof=1)) if len(v) > 1 else 0.0
 
     ap_defs = {
-        "mAP50 (13 kelas)": (ap_cls, lambda x: np.nanmean(x[:, 0])),
-        "mAP50-95 (13 kelas)": (ap_cls, lambda x: np.nanmean(x)),
+        f"mAP50 ({nc} kelas)": (ap_cls, lambda x: np.nanmean(x[:, 0])),
+        f"mAP50-95 ({nc} kelas)": (ap_cls, lambda x: np.nanmean(x)),
         "AP50 agnostik kelas": (ap_agn, lambda x: x[0, 0]),
         "AP50-95 agnostik kelas": (ap_agn, lambda x: x[0].mean()),
     }

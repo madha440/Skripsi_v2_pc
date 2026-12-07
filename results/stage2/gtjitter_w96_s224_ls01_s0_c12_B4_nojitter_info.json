@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-15T01:25:39",
+  "config": {
+    "name": "gtjitter_w96_s224_ls01_s0_c12_B4_nojitter",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "window": 96,
+    "input_size": 224,
+    "jitter": 0.0,
+    "color_aug": true,
+    "pretrained": true,
+    "epochs": 40,
+    "patience": 10,
+    "batch": 128,
+    "lr": 0.001,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "class_weight_power": 0.5,
+    "amp": true,
+    "workers": 0,
+    "seed": 0
+  },
+  "git": {
+    "commit": "485e7238eef9afa99cef8b620c65273c3cb6d173",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}

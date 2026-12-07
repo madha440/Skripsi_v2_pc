@@ -1,0 +1,2 @@
+fold,train_sec,box_P,box_R,box_mAP50,box_mAP50-95,mask_P,mask_R,mask_mAP50,mask_mAP50-95
+0,,0.2825,0.9569,0.5449,0.4111,0.2822,0.9559,0.5428,0.4051

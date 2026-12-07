@@ -1,0 +1,149 @@
+bagian,konfigurasi,seed,metrik,nilai,ci95_bawah,ci95_atas,catatan,sumber
+1_stage1,YOLO11n-seg (1 kelas),0,mask_mAP50 mean,0.9871,,,std antar fold 0.0014,results/stage1/baseline_640_s0.csv
+1_stage1,YOLO11n-seg (1 kelas),0,mask_mAP50-95 mean,0.7940,,,std antar fold 0.0107,results/stage1/baseline_640_s0.csv
+1_stage1,YOLO11n-seg (1 kelas),0,box_mAP50 mean,0.9876,,,std antar fold 0.0016,results/stage1/baseline_640_s0.csv
+1_stage1,YOLO11n-seg (1 kelas),0,box_mAP50-95 mean,0.9292,,,std antar fold 0.0077,results/stage1/baseline_640_s0.csv
+1_stage1,YOLO11n-seg (1 kelas),semua,jumlah seed,1,,,hanya seed 0,results/stage1/baseline_640_s0.csv
+1_stage1,YOLO11n-seg (1 kelas),0,parameter,2857651,,,kepala segmentasi 1 kelas,runs/stage1/baseline_640_s0/fold_0/weights/best.pt (model.parameters())
+1_stage1,YOLO11n-seg (1 kelas),0,ukuran ONNX MB,11.69,,,,exports/onnx/stage1_yolo11n_s0.onnx
+2_stage2,V3,0,macro-F1 pooled (OOF 5 fold),0.6592,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_s0_oof.csv
+2_stage2,V3,0,macro-F1 rata-rata per fold,0.6505,,,std antar fold 0.01,results/stage2/gtjitter_w96_s224_ls01_s0.csv (baris mean)
+2_stage2,V3,1,macro-F1 pooled (OOF 5 fold),0.6617,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_s1_oof.csv
+2_stage2,V3,1,macro-F1 rata-rata per fold,0.6515,,,std antar fold 0.012,results/stage2/gtjitter_w96_s224_ls01_s1.csv (baris mean)
+2_stage2,V3,2,macro-F1 pooled (OOF 5 fold),0.6575,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_s2_oof.csv
+2_stage2,V3,2,macro-F1 rata-rata per fold,0.6468,,,std antar fold 0.0147,results/stage2/gtjitter_w96_s224_ls01_s2.csv (baris mean)
+2_stage2,V3,mean±SD(3 seed),macro-F1 pooled,0.6595,,,SD 0.0021,turunan tiga baris di atas
+2_stage2,V3,mean±SD(3 seed),macro-F1 rata-rata per fold,0.6496,,,SD 0.0025,turunan tiga baris di atas
+2_stage2,V3,0,parameter (head 13 kelas),1531181,,,,"runs/stage2/gtjitter_w96_s224_ls01_s0/fold_0/best.pt (state_dict, tanpa buffer BN)"
+2_stage2,V4,0,macro-F1 pooled (OOF 5 fold),0.6541,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_mnv4_s0_oof.csv
+2_stage2,V4,0,macro-F1 rata-rata per fold,0.6445,,,std antar fold 0.0211,results/stage2/gtjitter_w96_s224_ls01_mnv4_s0.csv (baris mean)
+2_stage2,V4,1,macro-F1 pooled (OOF 5 fold),0.6597,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_mnv4_s1_oof.csv
+2_stage2,V4,1,macro-F1 rata-rata per fold,0.6500,,,std antar fold 0.0258,results/stage2/gtjitter_w96_s224_ls01_mnv4_s1.csv (baris mean)
+2_stage2,V4,2,macro-F1 pooled (OOF 5 fold),0.6726,,,dihitung ulang dari OOF; cocok dengan *_pooled_perclass.csv,results/stage2/gtjitter_w96_s224_ls01_mnv4_s2_oof.csv
+2_stage2,V4,2,macro-F1 rata-rata per fold,0.6633,,,std antar fold 0.0197,results/stage2/gtjitter_w96_s224_ls01_mnv4_s2.csv (baris mean)
+2_stage2,V4,mean±SD(3 seed),macro-F1 pooled,0.6621,,,SD 0.0095,turunan tiga baris di atas
+2_stage2,V4,mean±SD(3 seed),macro-F1 rata-rata per fold,0.6526,,,SD 0.0097,turunan tiga baris di atas
+2_stage2,V4,0,parameter (head 13 kelas),2509677,,,,"runs/stage2/gtjitter_w96_s224_ls01_mnv4_s0/fold_0/best.pt (state_dict, tanpa buffer BN)"
+2_stage2,V3,0,ukuran ONNX MB,6.14,,,dari fold_0 seed 0,exports/onnx/stage2_v3_224_s0.onnx
+2_stage2,V4,-,ukuran ONNX MB,10.01,,,"bobot ImageNet + head acak, BUKAN hasil training; ONNX terlatih tidak ada",exports/onnx/stage2_mnv4_224_imagenet_headrandom.onnx
+3_e2e_two_stage,V3,0,e2e macro-F1,0.6122,0.5929,0.6263,CI bootstrap 95% atas gambar,results/compare/compare_s0_summary.csv
+3_e2e_two_stage,V3,0,cls macro-F1,0.6926,0.6734,0.7076,,results/compare/compare_s0_summary.csv
+3_e2e_two_stage,V3,0,mAP50 (13 kelas),0.5579,,,±0.0196 antar fold (bukan CI),results/compare/compare_s0_summary.csv
+3_e2e_two_stage,V3,1,e2e macro-F1,0.6140,0.5938,0.6281,CI bootstrap 95% atas gambar,results/compare/compare_s1_summary.csv
+3_e2e_two_stage,V3,1,cls macro-F1,0.6806,0.6588,0.6954,,results/compare/compare_s1_summary.csv
+3_e2e_two_stage,V3,1,mAP50 (13 kelas),0.5625,,,±0.0296 antar fold (bukan CI),results/compare/compare_s1_summary.csv
+3_e2e_two_stage,V3,mean±SD(2 seed),e2e macro-F1,0.6131,,,SD 0.0013,turunan
+3_e2e_two_stage,V4,0,e2e macro-F1,0.6100,0.59,0.6246,CI bootstrap 95% atas gambar,results/compare/compare_mnv4_s0_summary.csv
+3_e2e_two_stage,V4,0,cls macro-F1,0.6824,0.6596,0.6991,,results/compare/compare_mnv4_s0_summary.csv
+3_e2e_two_stage,V4,0,mAP50 (13 kelas),0.5583,,,±0.0259 antar fold (bukan CI),results/compare/compare_mnv4_s0_summary.csv
+3_e2e_two_stage,V4,1,e2e macro-F1,0.6051,0.584,0.6202,CI bootstrap 95% atas gambar,results/compare/compare_mnv4_s1_summary.csv
+3_e2e_two_stage,V4,1,cls macro-F1,0.6796,0.6561,0.6968,,results/compare/compare_mnv4_s1_summary.csv
+3_e2e_two_stage,V4,1,mAP50 (13 kelas),0.5531,,,±0.0202 antar fold (bukan CI),results/compare/compare_mnv4_s1_summary.csv
+3_e2e_two_stage,V4,mean±SD(2 seed),e2e macro-F1,0.6076,,,SD 0.0035,turunan
+4_single_stage,YOLO11n baseline,0,"mAP50 (13 kelas, protokol compare)",0.4777,,,±0.0322 antar fold (bukan CI),results/compare/compare_s0_summary.csv
+4_single_stage,YOLO11n baseline,0,"mAP50-95 (13 kelas, protokol compare)",0.4035,,,,results/compare/compare_s0_summary.csv
+4_single_stage,YOLO11n baseline,0,macro-F1 klasifikasi,0.5936,,,,results/compare/compare_s0_summary.csv
+4_single_stage,YOLO11n baseline,0,e2e macro-F1,0.5324,0.5097,0.5501,CI bootstrap 95% atas gambar,results/compare/compare_s0_summary.csv
+4_single_stage,YOLO11n baseline,0,"mask mAP50 (CSV training, conf 0.001)",0.5936,,,mask mAP50-95 0.4694,results/single_stage/mtl_head_wloss_640_s0.csv (baris mean)
+4_single_stage,YOLO11n baseline,1,"mAP50 (13 kelas, protokol compare)",0.4934,,,±0.019 antar fold (bukan CI),results/compare/compare_s1_summary.csv
+4_single_stage,YOLO11n baseline,1,"mAP50-95 (13 kelas, protokol compare)",0.4166,,,,results/compare/compare_s1_summary.csv
+4_single_stage,YOLO11n baseline,1,macro-F1 klasifikasi,0.6183,,,,results/compare/compare_s1_summary.csv
+4_single_stage,YOLO11n baseline,1,e2e macro-F1,0.5439,0.5185,0.5619,CI bootstrap 95% atas gambar,results/compare/compare_s1_summary.csv
+4_single_stage,YOLO11n baseline,1,"mask mAP50 (CSV training, conf 0.001)",0.5942,,,mask mAP50-95 0.4674,results/single_stage/mtl_head_wloss_640_s1.csv (baris mean)
+4_single_stage,YOLO11n baseline,mean±SD(2 seed),"mAP50 (13 kelas, protokol compare)",0.4856,,,SD 0.0111,turunan
+4_single_stage,YOLO11n baseline,mean±SD(2 seed),"mAP50-95 (13 kelas, protokol compare)",0.4101,,,SD 0.0093,turunan
+4_single_stage,YOLO11n baseline,mean±SD(2 seed),macro-F1 klasifikasi,0.6059,,,SD 0.0175,turunan
+4_single_stage,YOLO11n baseline,mean±SD(2 seed),e2e macro-F1,0.5382,,,SD 0.0081,turunan
+4_single_stage,YOLO11n baseline,0,parameter (juta),3.0340,,,,results/single_stage/mtl_head_wloss_640_s0.csv (kolom params_M)
+4_single_stage,YOLO11n baseline,0,ukuran ONNX MB,12.40,,,,exports/onnx/single_stage_baseline_s0.onnx (sama dengan jetson_pack/single_stage_baseline_s0.onnx)
+4_single_stage,YOLO11m,0,"mAP50 (13 kelas, protokol compare)",0.5061,,,±0.0259 antar fold (bukan CI),results/compare/compare_11m_s0_summary.csv
+4_single_stage,YOLO11m,0,"mAP50-95 (13 kelas, protokol compare)",0.4279,,,,results/compare/compare_11m_s0_summary.csv
+4_single_stage,YOLO11m,0,macro-F1 klasifikasi,0.6170,,,,results/compare/compare_11m_s0_summary.csv
+4_single_stage,YOLO11m,0,e2e macro-F1,0.5582,0.5392,0.5731,CI bootstrap 95% atas gambar,results/compare/compare_11m_s0_summary.csv
+4_single_stage,YOLO11m,0,"mask mAP50 (CSV training, conf 0.001)",0.6243,,,mask mAP50-95 0.4918,results/single_stage/mtl_head_wloss_11m_640_s0.csv (baris mean)
+4_single_stage,YOLO11m,1,"mAP50 (13 kelas, protokol compare)",0.5113,,,±0.0417 antar fold (bukan CI),results/compare/compare_11m_s1_summary.csv
+4_single_stage,YOLO11m,1,"mAP50-95 (13 kelas, protokol compare)",0.4314,,,,results/compare/compare_11m_s1_summary.csv
+4_single_stage,YOLO11m,1,macro-F1 klasifikasi,0.6243,,,,results/compare/compare_11m_s1_summary.csv
+4_single_stage,YOLO11m,1,e2e macro-F1,0.5619,0.5391,0.5782,CI bootstrap 95% atas gambar,results/compare/compare_11m_s1_summary.csv
+4_single_stage,YOLO11m,1,"mask mAP50 (CSV training, conf 0.001)",0.6209,,,mask mAP50-95 0.4928,results/single_stage/mtl_head_wloss_11m_640_s1.csv (baris mean)
+4_single_stage,YOLO11m,mean±SD(2 seed),"mAP50 (13 kelas, protokol compare)",0.5087,,,SD 0.0037,turunan
+4_single_stage,YOLO11m,mean±SD(2 seed),"mAP50-95 (13 kelas, protokol compare)",0.4296,,,SD 0.0025,turunan
+4_single_stage,YOLO11m,mean±SD(2 seed),macro-F1 klasifikasi,0.6206,,,SD 0.0052,turunan
+4_single_stage,YOLO11m,mean±SD(2 seed),e2e macro-F1,0.5600,,,SD 0.0026,turunan
+4_single_stage,YOLO11m,0,parameter (juta),24.1410,,,,results/single_stage/mtl_head_wloss_11m_640_s0.csv (kolom params_M)
+4_single_stage,YOLO11m,0,ukuran ONNX MB,96.79,,,,exports/onnx/single_stage_11m_s0.onnx (sama dengan jetson_pack/single_stage_11m_s0.onnx)
+4_single_stage,CBAM neck (n),0,"mAP50 (13 kelas, protokol compare)",0.4856,,,±0.022 antar fold (bukan CI),results/compare/compare_cbam_neck_s0_summary.csv
+4_single_stage,CBAM neck (n),0,"mAP50-95 (13 kelas, protokol compare)",0.4133,,,,results/compare/compare_cbam_neck_s0_summary.csv
+4_single_stage,CBAM neck (n),0,macro-F1 klasifikasi,0.6064,,,,results/compare/compare_cbam_neck_s0_summary.csv
+4_single_stage,CBAM neck (n),0,e2e macro-F1,0.5466,0.5225,0.5636,CI bootstrap 95% atas gambar,results/compare/compare_cbam_neck_s0_summary.csv
+4_single_stage,CBAM neck (n),0,"mask mAP50 (CSV training, conf 0.001)",0.5889,,,mask mAP50-95 0.4658,results/single_stage/mtl_head_wloss_cbam_neck_640_s0.csv (baris mean)
+4_single_stage,CBAM neck (n),1,"mAP50 (13 kelas, protokol compare)",0.4895,,,±0.0117 antar fold (bukan CI),results/compare/compare_cbam_neck_s1_summary.csv
+4_single_stage,CBAM neck (n),1,"mAP50-95 (13 kelas, protokol compare)",0.4139,,,,results/compare/compare_cbam_neck_s1_summary.csv
+4_single_stage,CBAM neck (n),1,macro-F1 klasifikasi,0.6023,,,,results/compare/compare_cbam_neck_s1_summary.csv
+4_single_stage,CBAM neck (n),1,e2e macro-F1,0.5353,0.5126,0.5514,CI bootstrap 95% atas gambar,results/compare/compare_cbam_neck_s1_summary.csv
+4_single_stage,CBAM neck (n),1,"mask mAP50 (CSV training, conf 0.001)",0.5948,,,mask mAP50-95 0.4746,results/single_stage/mtl_head_wloss_cbam_neck_640_s1.csv (baris mean)
+4_single_stage,CBAM neck (n),mean±SD(2 seed),"mAP50 (13 kelas, protokol compare)",0.4875,,,SD 0.0028,turunan
+4_single_stage,CBAM neck (n),mean±SD(2 seed),"mAP50-95 (13 kelas, protokol compare)",0.4136,,,SD 0.0004,turunan
+4_single_stage,CBAM neck (n),mean±SD(2 seed),macro-F1 klasifikasi,0.6043,,,SD 0.0029,turunan
+4_single_stage,CBAM neck (n),mean±SD(2 seed),e2e macro-F1,0.5410,,,SD 0.0080,turunan
+4_single_stage,CBAM neck (n),0,parameter (juta),3.1210,,,,results/single_stage/mtl_head_wloss_cbam_neck_640_s0.csv (kolom params_M)
+4_single_stage,CBAM neck (n),0,ukuran ONNX MB,12.76,,,,exports/onnx/single_stage_cbam_neck_s0.onnx (sama dengan jetson_pack/single_stage_cbam_neck_s0.onnx)
+4_single_stage,cls-gain A 2x (n),0,"mAP50 (13 kelas, protokol compare)",0.5022,,,±0.0213 antar fold (bukan CI),results/compare/compare_clsgain_a_s0_summary.csv
+4_single_stage,cls-gain A 2x (n),0,"mAP50-95 (13 kelas, protokol compare)",0.4265,,,,results/compare/compare_clsgain_a_s0_summary.csv
+4_single_stage,cls-gain A 2x (n),0,macro-F1 klasifikasi,0.6207,,,,results/compare/compare_clsgain_a_s0_summary.csv
+4_single_stage,cls-gain A 2x (n),0,e2e macro-F1,0.5533,0.5283,0.5705,CI bootstrap 95% atas gambar,results/compare/compare_clsgain_a_s0_summary.csv
+4_single_stage,cls-gain A 2x (n),0,"mask mAP50 (CSV training, conf 0.001)",0.5989,,,mask mAP50-95 0.4701,results/single_stage/mtl_head_wloss_clsgain_a_640_s0.csv (baris mean)
+4_single_stage,cls-gain A 2x (n),1,"mAP50 (13 kelas, protokol compare)",0.4990,,,±0.0178 antar fold (bukan CI),results/compare/compare_clsgain_a_s1_summary.csv
+4_single_stage,cls-gain A 2x (n),1,"mAP50-95 (13 kelas, protokol compare)",0.4227,,,,results/compare/compare_clsgain_a_s1_summary.csv
+4_single_stage,cls-gain A 2x (n),1,macro-F1 klasifikasi,0.6332,,,,results/compare/compare_clsgain_a_s1_summary.csv
+4_single_stage,cls-gain A 2x (n),1,e2e macro-F1,0.5527,0.5275,0.5688,CI bootstrap 95% atas gambar,results/compare/compare_clsgain_a_s1_summary.csv
+4_single_stage,cls-gain A 2x (n),1,"mask mAP50 (CSV training, conf 0.001)",0.6012,,,mask mAP50-95 0.4722,results/single_stage/mtl_head_wloss_clsgain_a_640_s1.csv (baris mean)
+4_single_stage,cls-gain A 2x (n),mean±SD(2 seed),"mAP50 (13 kelas, protokol compare)",0.5006,,,SD 0.0023,turunan
+4_single_stage,cls-gain A 2x (n),mean±SD(2 seed),"mAP50-95 (13 kelas, protokol compare)",0.4246,,,SD 0.0027,turunan
+4_single_stage,cls-gain A 2x (n),mean±SD(2 seed),macro-F1 klasifikasi,0.6270,,,SD 0.0088,turunan
+4_single_stage,cls-gain A 2x (n),mean±SD(2 seed),e2e macro-F1,0.5530,,,SD 0.0004,turunan
+4_single_stage,cls-gain A 2x (n),0,parameter (juta),3.0340,,,,results/single_stage/mtl_head_wloss_clsgain_a_640_s0.csv (kolom params_M)
+4_single_stage,cls-gain A 2x (n),0,ukuran ONNX MB,12.40,,,,exports/onnx/single_stage_clsgain_a_s0.onnx (sama dengan jetson_pack/single_stage_clsgain_a_s0.onnx)
+4_single_stage,cls-gain B 4x (n),0,"mAP50 (13 kelas, protokol compare)",0.4813,,,±0.02 antar fold (bukan CI),results/compare/compare_clsgain_b_s0_summary.csv
+4_single_stage,cls-gain B 4x (n),0,"mAP50-95 (13 kelas, protokol compare)",0.4067,,,,results/compare/compare_clsgain_b_s0_summary.csv
+4_single_stage,cls-gain B 4x (n),0,macro-F1 klasifikasi,0.6086,,,,results/compare/compare_clsgain_b_s0_summary.csv
+4_single_stage,cls-gain B 4x (n),0,e2e macro-F1,0.5423,0.5179,0.5592,CI bootstrap 95% atas gambar,results/compare/compare_clsgain_b_s0_summary.csv
+4_single_stage,cls-gain B 4x (n),0,"mask mAP50 (CSV training, conf 0.001)",0.5939,,,mask mAP50-95 0.4691,results/single_stage/mtl_head_wloss_clsgain_b_640_s0.csv (baris mean)
+4_single_stage,cls-gain B 4x (n),1,"mAP50 (13 kelas, protokol compare)",0.4887,,,±0.011 antar fold (bukan CI),results/compare/compare_clsgain_b_s1_summary.csv
+4_single_stage,cls-gain B 4x (n),1,"mAP50-95 (13 kelas, protokol compare)",0.4125,,,,results/compare/compare_clsgain_b_s1_summary.csv
+4_single_stage,cls-gain B 4x (n),1,macro-F1 klasifikasi,0.6061,,,,results/compare/compare_clsgain_b_s1_summary.csv
+4_single_stage,cls-gain B 4x (n),1,e2e macro-F1,0.5389,0.5169,0.5549,CI bootstrap 95% atas gambar,results/compare/compare_clsgain_b_s1_summary.csv
+4_single_stage,cls-gain B 4x (n),1,"mask mAP50 (CSV training, conf 0.001)",0.5944,,,mask mAP50-95 0.4668,results/single_stage/mtl_head_wloss_clsgain_b_640_s1.csv (baris mean)
+4_single_stage,cls-gain B 4x (n),mean±SD(2 seed),"mAP50 (13 kelas, protokol compare)",0.4850,,,SD 0.0052,turunan
+4_single_stage,cls-gain B 4x (n),mean±SD(2 seed),"mAP50-95 (13 kelas, protokol compare)",0.4096,,,SD 0.0041,turunan
+4_single_stage,cls-gain B 4x (n),mean±SD(2 seed),macro-F1 klasifikasi,0.6074,,,SD 0.0018,turunan
+4_single_stage,cls-gain B 4x (n),mean±SD(2 seed),e2e macro-F1,0.5406,,,SD 0.0024,turunan
+4_single_stage,cls-gain B 4x (n),0,parameter (juta),3.0340,,,,results/single_stage/mtl_head_wloss_clsgain_b_640_s0.csv (kolom params_M)
+4_single_stage,cls-gain B 4x (n),0,ukuran ONNX MB,tidak ada,,,ONNX cls-gain B tidak pernah diekspor,"exports/onnx, jetson_pack"
+5_selisih_vs_baseline_n,YOLO11m,0,selisih mAP50,0.0284,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,YOLO11m,0,selisih e2e macro-F1,0.0258,,,"CI 95% variant [0.5392,0.5731] vs baseline [0.5097,0.5501] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,YOLO11m,1,selisih mAP50,0.0179,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,YOLO11m,1,selisih e2e macro-F1,0.0180,,,"CI 95% variant [0.5391,0.5782] vs baseline [0.5185,0.5619] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,YOLO11m,mean(2 seed),selisih mAP50,0.0231,,,,turunan
+5_selisih_vs_baseline_n,YOLO11m,mean(2 seed),selisih e2e macro-F1,0.0219,,,,turunan
+5_selisih_vs_baseline_n,CBAM neck (n),0,selisih mAP50,0.0079,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,CBAM neck (n),0,selisih e2e macro-F1,0.0142,,,"CI 95% variant [0.5225,0.5636] vs baseline [0.5097,0.5501] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,CBAM neck (n),1,selisih mAP50,-0.0039,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,CBAM neck (n),1,selisih e2e macro-F1,-0.0086,,,"CI 95% variant [0.5126,0.5514] vs baseline [0.5185,0.5619] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,CBAM neck (n),mean(2 seed),selisih mAP50,0.0020,,,,turunan
+5_selisih_vs_baseline_n,CBAM neck (n),mean(2 seed),selisih e2e macro-F1,0.0028,,,,turunan
+5_selisih_vs_baseline_n,cls-gain A 2x (n),0,selisih mAP50,0.0245,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain A 2x (n),0,selisih e2e macro-F1,0.0209,,,"CI 95% variant [0.5283,0.5705] vs baseline [0.5097,0.5501] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain A 2x (n),1,selisih mAP50,0.0056,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain A 2x (n),1,selisih e2e macro-F1,0.0088,,,"CI 95% variant [0.5275,0.5688] vs baseline [0.5185,0.5619] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain A 2x (n),mean(2 seed),selisih mAP50,0.0150,,,,turunan
+5_selisih_vs_baseline_n,cls-gain A 2x (n),mean(2 seed),selisih e2e macro-F1,0.0148,,,,turunan
+5_selisih_vs_baseline_n,cls-gain B 4x (n),0,selisih mAP50,0.0036,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain B 4x (n),0,selisih e2e macro-F1,0.0099,,,"CI 95% variant [0.5179,0.5592] vs baseline [0.5097,0.5501] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain B 4x (n),1,selisih mAP50,-0.0047,,,rentang ±SD antar fold tumpang tindih: ya (BUKAN CI),results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain B 4x (n),1,selisih e2e macro-F1,-0.0050,,,"CI 95% variant [0.5169,0.5549] vs baseline [0.5185,0.5619] tumpang tindih: ya",results/compare/*_summary.csv
+5_selisih_vs_baseline_n,cls-gain B 4x (n),mean(2 seed),selisih mAP50,-0.0005,,,,turunan
+5_selisih_vs_baseline_n,cls-gain B 4x (n),mean(2 seed),selisih e2e macro-F1,0.0025,,,,turunan
+6_biaya_vast,YOLO11m seed 0 dan 1,-,biaya,tidak ada,,,tidak ada catatan biaya di repo/log; hanya waktu training per fold tercatat,"results/single_stage/mtl_head_wloss_11m_640_s{0,1}.csv (train_sec)"
+6_biaya_vast,YOLO11m,0,total train_sec 5 fold,5083,,,"5 fold: [1399, 897, 888, 974, 925]",results/single_stage/mtl_head_wloss_11m_640_s0.csv
+6_biaya_vast,YOLO11m,1,total train_sec 5 fold,4003,,,"5 fold: [802, 880, 679, 895, 747]",results/single_stage/mtl_head_wloss_11m_640_s1.csv

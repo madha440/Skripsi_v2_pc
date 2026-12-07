@@ -1,0 +1,30 @@
+# 12 kelas (Uncategorized dihapus, 13 Nov 2026). Salinan single_stage_mtl.yaml, hanya name yang berbeda.
+# Single-stage MTL: YOLO11n-seg 13 kelas + cabang klasifikasi diperkuat + BCE berbobot, 5-fold CV
+# Simpan sebagai configs/single_stage_mtl.yaml
+name: mtl_head_wloss_640_s0_c12_B2_nohsv     # -> runs/single_stage/<name>/ dan results/single_stage/<name>*.csv
+model: yolo11n-seg.pt           # bobot pretrained (backbone, neck, cabang box+mask, dua blok awal cabang kelas)
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+epochs: 200                     # anggaran sama dengan Stage 1 supaya perbandingan adil
+patience: 50
+batch: 16                       # kalau CUDA out of memory, turunkan jadi 8
+workers: 4                      # di Windows, turunkan ke 2 atau 0 kalau training macet
+seed: 0
+eval_conf: 0.001
+eval_iou: 0.7
+
+# Modifikasi MTL (matikan keduanya untuk baseline YOLO polos)
+cls_head: true                  # perkuat cabang klasifikasi dengan blok residual Conv 3x3 berinisialisasi identitas
+cls_mode: extend                # extend (disarankan) | replace (menara baru dari nol, belajar jauh lebih lambat)
+cls_attention: false            # channel attention (identitas saat awal); aktifkan sebagai ablation berikutnya
+cls_channels: 128               # hanya dipakai oleh cls_mode: replace
+weighted_loss: true             # pos_weight per kelas pada BCE klasifikasi
+class_weight_power: 0.5         # pos_weight = (n_maks / n_kelas)^power
+class_weight_max: 10.0          # batas atas pos_weight
+
+# Override argumen training Ultralytics. Kosong = semua default.
+train_args:
+  hsv_h: 0.0                    # B2: augmentasi HSV dimatikan (default Ultralytics hsv_h 0.015, hsv_s 0.7, hsv_v 0.4).
+  hsv_s: 0.0                    # Hanya ini yang berbeda dari baseline c12 (scale tetap 0.5 default).
+  hsv_v: 0.0

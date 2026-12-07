@@ -1,0 +1,5 @@
+pasangan,delta_s0,delta_s1,delta_rata2_2seed,ci95_bawah_rata2,ci95_atas_rata2,CI_memuat_nol,tanda_sama_di_2_seed
+B1 single-stage scale off - single-stage baseline,+0.0409,+0.0251,+0.0330,+0.0175,+0.0474,tidak,ya
+B2 single-stage HSV off - single-stage baseline,+0.0099,+0.0073,+0.0086,-0.0005,+0.0190,ya,ya
+B3 two-stage ColorJitter off - two-stage baseline,-0.0159,-0.0074,-0.0117,-0.0210,-0.0013,tidak,ya
+B4 two-stage jitter box off - two-stage baseline,+0.0017,-0.0044,-0.0013,-0.0115,+0.0086,ya,tidak
