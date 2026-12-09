@@ -13,3 +13,7 @@ __pycache__/
 /exports/tmp_dysample_test*/
 /results/single_stage/smoke_*
 /results/single_stage/*_partial.csv
+*.pkl
+*.tar.gz
+/results/_partial_backup*/
+/exports/jetson_testset_fold0/
