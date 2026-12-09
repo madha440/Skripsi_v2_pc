@@ -1,0 +1,33 @@
+# Fase 2: Stage 2 MobileNetV3-Small + Soft-Masking (alpha_bg=0.25) + cRT (Decoupled Classifier Re-training)
+name: s2_c12_softmask_crt_s0
+folds_dir: data/chula_v8/folds
+n_folds: 5
+
+# Input
+window: 96
+input_size: 224
+jitter: 0.15
+color_aug: true
+alpha_bg: 0.25
+mask_dilate: 3
+
+# Tahap 1: Representation learning (CE tanpa bobot kelas ekstrem)
+pretrained: true
+epochs: 35
+patience: 10
+batch: 128
+lr: 0.001
+weight_decay: 0.05
+label_smoothing: 0.05
+class_weight_power: 0.0
+
+# Tahap 2: cRT (bekukan backbone, latih ulang classifier dengan class-balanced sampler)
+crt_stage2_epochs: 15
+crt_patience: 8
+crt_lr: 0.0005
+crt_sampler_power: 0.5
+crt_label_smoothing: 0.0
+
+amp: true
+workers: 0
+seed: 0

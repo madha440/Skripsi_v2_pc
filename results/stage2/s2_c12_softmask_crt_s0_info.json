@@ -1,0 +1,38 @@
+{
+  "time": "2026-12-10T01:46:05",
+  "config": {
+    "name": "s2_c12_softmask_crt_s0",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "window": 96,
+    "input_size": 224,
+    "jitter": 0.15,
+    "color_aug": true,
+    "alpha_bg": 0.25,
+    "mask_dilate": 3,
+    "pretrained": true,
+    "epochs": 35,
+    "patience": 10,
+    "batch": 128,
+    "lr": 0.001,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.05,
+    "class_weight_power": 0.0,
+    "crt_stage2_epochs": 15,
+    "crt_patience": 8,
+    "crt_lr": 0.0005,
+    "crt_sampler_power": 0.5,
+    "crt_label_smoothing": 0.0,
+    "amp": true,
+    "workers": 0,
+    "seed": 0
+  },
+  "git": {
+    "commit": "dfc8c0ffe49bc3fe7825375dccb3a22e9b06d4cb",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}
