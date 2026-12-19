@@ -1,0 +1,18 @@
+# Evaluasi 5-fold gabungan: Two-stage baseline c12 (s1) vs Single-stage Fase 3A B6_aug (s1), protokol standar (nms_iou 0.7)
+name: compare_c12_B6_aug_s1
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+conf_min: 0.01
+nms_iou: 0.7
+max_det: 300
+iou_match: 0.5
+single_agnostic_nms: true
+decouple_score: false
+s2_tta: false
+bootstrap: 1000
+seed: 0
+
+stage1_run: runs/stage1/baseline_640_s0_c12
+stage2_run: runs/stage2/gtjitter_w96_s224_ls01_s1_c12
+single_run: runs/single_stage/mtl_head_wloss_640_s1_c12_B6_aug

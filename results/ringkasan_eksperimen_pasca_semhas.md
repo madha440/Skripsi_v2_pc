@@ -109,3 +109,49 @@ Kenaikan terbesar `B6_aug` terjadi pada kelas minoritas yang sensitif terhadap o
   - `results/compare/compare_c12_fase2_3A_s0_nms055_tta*.{csv,json}` (Fold 0)
   - `results/compare/compare_c12_B6_aug_s0*.{csv,json}` (5-fold penuh)
   - `results/compare/compare_c12_B6_aug_s0_nms055_tta*.{csv,json}` (5-fold penuh)
+
+---
+
+## 4. Validasi Seed 1 & *Paired Bootstrap* 2-Seed (`B6_aug`)
+
+Eksperimen `B6_aug` dijalankan ulang pada *seed* 1 (`configs/single_stage_mtl_c12_B6_aug_s1.yaml`, 5-fold penuh, durasi 47 menit 10 detik di RTX 3060) setelah *smoke test* `smoke_ss_b6_s1` lulus dan `args.yaml` terverifikasi identik dengan *seed* 0 selain nilai `seed`.
+
+### A. Rata-rata Ultralytics Test (5-Fold, *Seed* 1)
+- `mask_mAP50`: **`0,6916 ± 0,0191`** (dibanding *seed* 0: `0,6971 ± 0,0270`)
+- `mask_mAP50-95`: **`0,5400 ± 0,0158`** (dibanding *seed* 0: `0,5460 ± 0,0242`)
+- `mask_P`: `0,6476 ± 0,0258`, `mask_R`: `0,6728 ± 0,0314`
+- Parameter & GFLOPs: `3,034M` / `10,84 GFLOPs` (arsitektur identik dengan *single-stage* dasar dan `B1`).
+
+### B. Evaluasi End-to-End (`compare_c12_B6_aug_s1`, Protokol Standar `nms_iou 0,70`)
+
+| Model (5-fold gabungan) | `seed 0` `e2e_macro_f1` | `seed 1` `e2e_macro_f1` | Rata-rata 2 seed |
+|---|---:|---:|---:|
+| *Single-stage* dasar (`compare_c12_{s0,s1}`) | `0,5837` | `0,5903` | `0,5870` |
+| *Single-stage* `B1` (`compare_c12_B1_{s0,s1}`) | `0,6246` | `0,6154` | `0,6200` |
+| ***Single-stage* `B6_aug` (`compare_c12_B6_aug_{s0,s1}`)** | **`0,6418`** | **`0,6386`** | **`0,6402`** |
+| *Two-stage* dasar (`compare_c12_{s0,s1}`) | `0,6500` | `0,6528` | `0,6514` |
+
+### C. *Paired Bootstrap* 2-Seed (1.000 *resample*, `paired_bootstrap_c12_B6_summary.csv`)
+
+Seluruh CI per sistem (8 sistem) cocok hingga 4 desimal dengan berkas `*_summary.csv` masing-masing.
+
+| Pasangan | `delta_s0` | `delta_s1` | Rata-rata 2 seed | CI 95% | Memuat nol? | Tanda sama? |
+|---|---:|---:|---:|---|---|---|
+| `B6_aug` − *Single-stage* dasar | `+0,0581` | `+0,0483` | **`+0,0532`** | `[+0,0367, +0,0691]` | Tidak | Ya |
+| `B6_aug` − *Single-stage* `B1` (`scale=0`) | `+0,0172` | `+0,0231` | **`+0,0202`** | `[+0,0099, +0,0303]` | Tidak | Ya |
+| *Two-stage* dasar − `B6_aug` | `+0,0082` | `+0,0142` | **`+0,0112`** | `[+0,0000, +0,0231]` | Tidak (batas bawah `0,0000`) | Ya |
+| *Two-stage* dasar − *Single-stage* `B1` | `+0,0255` | `+0,0374` | `+0,0314` | `[+0,0204, +0,0433]` | Tidak | Ya |
+
+**Temuan Utama 2-Seed:**
+- Peningkatan `B6_aug` atas `B1` konsisten di kedua *seed* (`+0,0172` / `+0,0231`, rata-rata **`+0,0202`**) dengan CI 95% `[+0,0099, +0,0303]` tidak memuat nol.
+- Secara total, `B6_aug` menutup sekitar **82,6%** selisih awal antara *two-stage* dan *single-stage* dasar (`+0,0532` dari `+0,0644`).
+- Sisa selisih *two-stage* terhadap `B6_aug` menyusut menjadi **`+0,0112`** (tepat di batas *noise* antar-*seed* `~0,01` dan batas bawah CI 95% tepat di `+0,0000`).
+
+### D. Berkas Baru Validasi Seed 1
+- `configs/single_stage_mtl_c12_B6_aug_s1.yaml`
+- `configs/smoke_ss_b6_s1.yaml`
+- `configs/compare_c12_B6_aug_s1.yaml`
+- `src/eval/paired_bootstrap_c12_B6.py`
+- `results/single_stage/mtl_head_wloss_640_s1_c12_B6_aug*.{csv,json}`
+- `results/compare/compare_c12_B6_aug_s1*.{csv,json}`
+- `results/compare/paired_bootstrap_c12_B6_summary.csv`
