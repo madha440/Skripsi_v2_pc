@@ -1,0 +1,46 @@
+{
+  "nama_figur": "fig5_perbandingan_kualitatif_e2e",
+  "dibuat_utc": "2026-12-22T14:35:24+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.488
+  ],
+  "ukuran_mm": [
+    140.0,
+    114.0
+  ],
+  "dpi_png": 400,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_perbandingan_kualitatif_e2e.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_perbandingan_kualitatif_e2e.svg"
+  },
+  "provenansi": {
+    "citra_uji": "96_jpg.rf.8e776aeb9852155f5b8ff0aaeb673f8b.jpg",
+    "jumlah_sel_gt": 96,
+    "ambang_tau": {
+      "two_stage": 0.35,
+      "single_stage_dasar": 0.55,
+      "single_stage_B1": 0.5
+    },
+    "hasil_pada_citra": {
+      "two_stage": {
+        "tp": 87,
+        "salah_kelas": 7,
+        "fp": 4,
+        "fn": 2
+      },
+      "single_stage_dasar": {
+        "tp": 79,
+        "salah_kelas": 16,
+        "fp": 5,
+        "fn": 1
+      },
+      "single_stage_B1": {
+        "tp": 81,
+        "salah_kelas": 14,
+        "fp": 4,
+        "fn": 1
+      }
+    }
+  }
+}

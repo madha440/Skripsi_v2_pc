@@ -1,0 +1,46 @@
+{
+  "nama_figur": "fig5_visualisasi_internal_model",
+  "dibuat_utc": "2026-12-22T14:36:55+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.961
+  ],
+  "ukuran_mm": [
+    140.0,
+    126.0
+  ],
+  "dpi_png": 400,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_visualisasi_internal_model.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_visualisasi_internal_model.svg"
+  },
+  "provenansi": {
+    "bobot": {
+      "stage2": "runs\\stage2\\gtjitter_w96_s224_ls01_s0_c12\\fold_0\\best.pt",
+      "single_stage_B1": "runs\\single_stage\\mtl_head_wloss_640_s0_c12_B1_noscale\\fold_0\\weights\\best.pt"
+    },
+    "sampel_gradcam": {
+      "Target": {
+        "citra": "33_jpg.rf.bb03a7e5bf7464ac7405f1692eafbd0c.jpg",
+        "prob": 0.9293
+      },
+      "Hypochromia": {
+        "citra": "308_jpg.rf.b065935fe659707853e3e2c122bce8a9.jpg",
+        "prob": 0.9799
+      },
+      "Teardrop": {
+        "citra": "730_jpg.rf.ee2a38ee6a0b66f6db85331ae1ae55f6.jpg",
+        "prob": 0.9814
+      },
+      "Burr": {
+        "citra": "222_jpg.rf.43cbdd6423245672733972cdff46d5c1.jpg",
+        "prob": 0.9772
+      }
+    },
+    "citra_aktivasi_mtl": "96_jpg.rf.8e776aeb9852155f5b8ff0aaeb673f8b.jpg",
+    "transformasi": [
+      "Grad-CAM dihitung dari gradien logit kelas target terhadap aktivasi MobileNetV3-Small features[-1] (7x7 -> bicubic 224x224).",
+      "Aktivasi MTL adalah norma L2 antar kanal pada skala P3 (80x80 -> bicubic 640x640, dipotong 240x240 px di tengah area aktif), dinormalisasi persentil p2-p98."
+    ]
+  }
+}

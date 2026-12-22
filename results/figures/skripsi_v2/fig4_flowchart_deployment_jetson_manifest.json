@@ -1,0 +1,25 @@
+{
+  "nama_figur": "fig4_flowchart_deployment_jetson",
+  "dibuat_utc": "2026-12-22T14:28:57+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.724
+  ],
+  "ukuran_mm": [
+    140.0,
+    120.0
+  ],
+  "dpi_png": 600,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig4_flowchart_deployment_jetson.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig4_flowchart_deployment_jetson.svg"
+  },
+  "provenansi": {
+    "sumber_kode": [
+      "src/export/export_onnx_c12.py",
+      "jetson/build_engines.sh",
+      "jetson/e2e_bench.py"
+    ],
+    "keterangan": "Flowchart vektor alur konversi PyTorch -> ONNX (opset 17) -> TensorRT (FP32/FP16) dan protokol benchmark di Jetson AGX Xavier."
+  }
+}

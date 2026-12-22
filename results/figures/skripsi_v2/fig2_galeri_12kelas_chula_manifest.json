@@ -1,0 +1,86 @@
+{
+  "nama_figur": "fig2_galeri_12kelas_chula",
+  "dibuat_utc": "2026-12-22T14:07:16+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.488
+  ],
+  "ukuran_mm": [
+    140.0,
+    114.0
+  ],
+  "dpi_png": 400,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig2_galeri_12kelas_chula.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig2_galeri_12kelas_chula.svg"
+  },
+  "provenansi": {
+    "sumber_data": "data/chula_v8/{train,valid,test}",
+    "transformasi": [
+      "Crop jendela tetap 96 x 96 px berpusat pada bounding box poligon GT tanpa perubahan skala.",
+      "Garis putus-putus biru menandai poligon anotasi sel target; seluruh panel berbagi skala piksel identik."
+    ],
+    "sampel_terpilih": {
+      "Normal": {
+        "citra": "737_jpg.rf.1de803898d3385c2c520c279e225e5a6.jpg",
+        "split": "train",
+        "diameter_px": 37.2
+      },
+      "Spherocyte": {
+        "citra": "81_jpg.rf.c61c276b8336a400cfa127b3d3ffa941.jpg",
+        "split": "train",
+        "diameter_px": 33.5
+      },
+      "Stomatocyte": {
+        "citra": "316_jpg.rf.06dff70c8fa595e9618820fe03d8ecb7.jpg",
+        "split": "train",
+        "diameter_px": 41.0
+      },
+      "Ovalocyte": {
+        "citra": "731_jpg.rf.c074598f702a4c8eb11f1cca22ebeb02.jpg",
+        "split": "train",
+        "diameter_px": 34.0
+      },
+      "Target": {
+        "citra": "232_jpg.rf.a0344c061dc445b1cea70c025b2a2e9d.jpg",
+        "split": "train",
+        "diameter_px": 45.0
+      },
+      "Eliptocyte": {
+        "citra": "727_jpg.rf.e6a6bfd3765cede7d4f0033314e8b2b4.jpg",
+        "split": "test",
+        "diameter_px": 38.2
+      },
+      "Hypochromia": {
+        "citra": "242_jpg.rf.2ab4c23880dce79bdbd1e9e7591c0867.jpg",
+        "split": "test",
+        "diameter_px": 41.5
+      },
+      "Schistocyte": {
+        "citra": "39_jpg.rf.05a512ceb3b7f77cc491bcb92baba2d0.jpg",
+        "split": "train",
+        "diameter_px": 32.5
+      },
+      "Burr": {
+        "citra": "243_jpg.rf.430881d1dd63cb077ce2383de06ae02f.jpg",
+        "split": "train",
+        "diameter_px": 40.4
+      },
+      "Microcyte": {
+        "citra": "36_jpg.rf.1e476970f8a41035db8e8b120844c7f5.jpg",
+        "split": "train",
+        "diameter_px": 30.4
+      },
+      "Macrocyte": {
+        "citra": "280_jpg.rf.43166349e7de64c0e19cef24b1e1ea92.jpg",
+        "split": "train",
+        "diameter_px": 47.5
+      },
+      "Teardrop": {
+        "citra": "716_jpg.rf.9a0f699898d0e85468a3e098cda280e1.jpg",
+        "split": "train",
+        "diameter_px": 36.5
+      }
+    }
+  }
+}

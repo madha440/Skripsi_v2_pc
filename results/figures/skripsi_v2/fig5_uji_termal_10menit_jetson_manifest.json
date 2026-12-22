@@ -1,0 +1,37 @@
+{
+  "nama_figur": "fig5_uji_termal_10menit_jetson",
+  "dibuat_utc": "2026-12-22T13:29:04+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.803
+  ],
+  "ukuran_mm": [
+    140.0,
+    122.0
+  ],
+  "dpi_png": 600,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_uji_termal_10menit_jetson.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_uji_termal_10menit_jetson.svg"
+  },
+  "provenansi": {
+    "sumber_data": [
+      "results/jetson_e2e/fp16_termal/ringkasan.json",
+      "results/jetson_e2e/fp16_termal/two_stage_sustain.tegra",
+      "results/jetson_e2e/fp16_termal/single_stage_sustain.tegra"
+    ],
+    "transformasi": [
+      "Daya total = jumlah seluruh rail daya INA3221 pada tegrastats (interval ~500 ms, n=1.152 sampel/arsitektur).",
+      "Garis tebal pada panel (a) dan (b) adalah rata-rata bergerak terpusat 19 sampel (~10 s); data mentah tetap ditampilkan transparan di latar.",
+      "Panel (c) menampilkan FPS per menit penuh (menit 1-9) dari ringkasan.json."
+    ],
+    "ringkasan_terverifikasi": {
+      "two_stage_daya_W": 20.51,
+      "single_stage_daya_W": 11.64,
+      "two_stage_suhu_maks_C": 40.5,
+      "single_stage_suhu_maks_C": 35.0,
+      "two_stage_fps": 13.63,
+      "single_stage_fps": 18.55
+    }
+  }
+}

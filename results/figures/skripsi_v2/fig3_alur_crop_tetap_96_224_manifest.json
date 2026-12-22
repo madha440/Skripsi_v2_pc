@@ -1,0 +1,27 @@
+{
+  "nama_figur": "fig3_alur_crop_tetap_96_224",
+  "dibuat_utc": "2026-12-22T14:07:17+00:00",
+  "ukuran_inci": [
+    5.512,
+    2.992
+  ],
+  "ukuran_mm": [
+    140.0,
+    76.0
+  ],
+  "dpi_png": 400,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig3_alur_crop_tetap_96_224.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig3_alur_crop_tetap_96_224.svg"
+  },
+  "provenansi": {
+    "sumber_data": "data\\chula_v8\\test\\images\\373_jpg.rf.92ee806b8075743ce2dd6d7ab77395db.jpg",
+    "transformasi": [
+      "Crop jendela tetap 96 x 96 px (train_stage2.py) diikuti resize bilinear seragam ke 224 x 224 px (faktor 2,33x)."
+    ],
+    "sel_contoh": {
+      "Microcyte_diam_px": 30.5,
+      "Macrocyte_diam_px": 47.0
+    }
+  }
+}

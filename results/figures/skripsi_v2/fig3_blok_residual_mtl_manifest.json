@@ -1,0 +1,24 @@
+{
+  "nama_figur": "fig3_blok_residual_mtl",
+  "dibuat_utc": "2026-12-22T14:28:57+00:00",
+  "ukuran_inci": [
+    5.512,
+    4.252
+  ],
+  "ukuran_mm": [
+    140.0,
+    108.0
+  ],
+  "dpi_png": 600,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig3_blok_residual_mtl.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig3_blok_residual_mtl.svg"
+  },
+  "provenansi": {
+    "sumber_kode": [
+      "src/single_stage/train_single_stage.py (add_cls_tower, install_weighted_bce)",
+      "configs/single_stage_mtl_c12.yaml"
+    ],
+    "keterangan": "Diagram vektor 1:1 dengan implementasi aktual cls_mode='extend' (Bottleneck shortcut=True, e=0.5, zero-init BN terakhir) dan BCEWithLogitsLoss berbobot pos_weight."
+  }
+}

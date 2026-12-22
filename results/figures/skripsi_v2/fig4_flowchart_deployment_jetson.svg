@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396.850394pt" height="340.15748pt" viewBox="0 0 396.850394 340.15748" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-22T21:28:57.760762</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 340.15748 
+L 396.850394 340.15748 
+L 396.850394 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.944038 118.144462 
+L 382.906356 118.144462 
+Q 389.941655 118.144462 389.941655 112.304121 
+L 389.941655 25.023473 
+Q 389.941655 19.183133 382.906356 19.183133 
+L 13.944038 19.183133 
+Q 6.908739 19.183133 6.908739 25.023473 
+L 6.908739 112.304121 
+Q 6.908739 118.144462 13.944038 118.144462 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #f4f8fc; stroke: #0072b2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 13.944038 332.29029 
+L 382.906356 332.29029 
+Q 389.941655 332.29029 389.941655 326.449949 
+L 389.941655 145.074922 
+Q 389.941655 139.234581 382.906356 139.234581 
+L 13.944038 139.234581 
+Q 6.908739 139.234581 6.908739 145.074922 
+L 6.908739 326.449949 
+Q 6.908739 332.29029 13.944038 332.29029 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #fbf8f5; stroke: #d55e00; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; text-anchor: start; fill: #005282" x="14.725737" y="29.86198" transform="rotate(-0 14.725737 29.86198)">Zona 1: PC Pelatihan (Windows 11, RTX 3060 12 GB, PyTorch 2.11, Ultralytics 8.4)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; text-anchor: end; fill: #9b3c00" x="382.124656" y="149.542766" transform="rotate(-0 382.124656 149.542766)">Zona 2: NVIDIA Jetson AGX Xavier 32 GB (JetPack 5.1.3, TensorRT 8.5.2, MAXN)</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 19.415936 110.032878 
+L 119.864364 110.032878 
+Q 125.336263 110.032878 125.336263 105.49039 
+L 125.336263 41.571105 
+Q 125.336263 37.028618 119.864364 37.028618 
+L 19.415936 37.028618 
+Q 13.944038 37.028618 13.944038 41.571105 
+L 13.944038 105.49039 
+Q 13.944038 110.032878 19.415936 110.032878 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 147.223858 110.032878 
+L 257.443534 110.032878 
+Q 262.915433 110.032878 262.915433 105.49039 
+L 262.915433 41.571105 
+Q 262.915433 37.028618 257.443534 37.028618 
+L 147.223858 37.028618 
+Q 141.751959 37.028618 141.751959 41.571105 
+L 141.751959 105.49039 
+Q 141.751959 110.032878 147.223858 110.032878 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #ffffff; stroke: #0072b2; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 284.803028 110.032878 
+L 377.434457 110.032878 
+Q 382.906356 110.032878 382.906356 105.49039 
+L 382.906356 41.571105 
+Q 382.906356 37.028618 377.434457 37.028618 
+L 284.803028 37.028618 
+Q 279.331129 37.028618 279.331129 41.571105 
+L 279.331129 105.49039 
+Q 279.331129 110.032878 284.803028 110.032878 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #eaf3fa; stroke: #0072b2; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 19.415936 218.728108 
+L 137.45261 218.728108 
+Q 142.924509 218.728108 142.924509 214.185621 
+L 142.924509 163.244871 
+Q 142.924509 158.702384 137.45261 158.702384 
+L 19.415936 158.702384 
+Q 13.944038 158.702384 13.944038 163.244871 
+L 13.944038 214.185621 
+Q 13.944038 218.728108 19.415936 218.728108 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #fff0e6; stroke: #d55e00; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 19.415936 272.264565 
+L 137.45261 272.264565 
+Q 142.924509 272.264565 142.924509 267.722078 
+L 142.924509 233.004497 
+Q 142.924509 228.46201 137.45261 228.46201 
+L 19.415936 228.46201 
+Q 13.944038 228.46201 13.944038 233.004497 
+L 13.944038 267.722078 
+Q 13.944038 272.264565 19.415936 272.264565 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #eef3f8; stroke: #0072b2; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 170.674853 199.260306 
+L 377.434457 199.260306 
+Q 382.906356 199.260306 382.906356 194.717819 
+L 382.906356 163.244871 
+Q 382.906356 158.702384 377.434457 158.702384 
+L 170.674853 158.702384 
+Q 165.202954 158.702384 165.202954 163.244871 
+L 165.202954 194.717819 
+Q 165.202954 199.260306 170.674853 199.260306 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #ffffff; stroke: #555555; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 170.674853 272.264565 
+L 377.434457 272.264565 
+Q 382.906356 272.264565 382.906356 267.722078 
+L 382.906356 213.536694 
+Q 382.906356 208.994207 377.434457 208.994207 
+L 170.674853 208.994207 
+Q 165.202954 208.994207 165.202954 213.536694 
+L 165.202954 267.722078 
+Q 165.202954 272.264565 170.674853 272.264565 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #ffffff; stroke: #d55e00; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 19.415936 325.801022 
+L 377.434457 325.801022 
+Q 382.906356 325.801022 382.906356 321.258535 
+L 382.906356 289.785588 
+Q 382.906356 285.2431 377.434457 285.2431 
+L 19.415936 285.2431 
+Q 13.944038 285.2431 13.944038 289.785588 
+L 13.944038 321.258535 
+Q 13.944038 325.801022 19.415936 325.801022 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #eaf6f0; stroke: #009e73; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; text-anchor: start" x="3.00024" y="8.693865" transform="rotate(-0 3.00024 8.693865)">Alur konversi model, pembangunan engine TensorRT, dan pengujian di Jetson AGX Xavier</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(28.221228 65.126186)">Bobot PyTorch (.pt, Fold 0 Seed 0)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(29.255111 71.670462)">• Stage 1: YOLO11n-seg (1 kelas)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(33.293385 78.214737)">• Stage 2: MobileNetV3-Small</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(26.95826 84.759013)">• Single-Stage: YOLO11n-seg MTL</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(157.681758 65.126186)">Ekspor ONNX (export_onnx_c12.py)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(170.134446 71.670462)">• Opset 17, simplify = True</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(159.053969 78.220268)">• YOLO: batch tetap b1 &amp; b16 (640)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(154.656165 84.759013)">• Stage 2: batch 1–160 + praproses GPU</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(304.244243 65.126186)">Validasi &amp; Pengiriman</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(293.936297 71.670462)">• Verifikasi graf (onnx.checker)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(289.998508 78.21612)">• Kirim paket ONNX + 33 citra uji</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(294.919938 85.350856)">  Fold 0 ke Jetson via Tailscale</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(44.787219 180.310685)">Kompilasi Engine TensorRT</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(47.058258 186.85496)">(build_engines.sh, trtexec)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(28.77425 193.404767)">• Workspace 2 GB; FP32 &amp; FP16 (--fp16)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(31.601641 199.943511)">• stage1_b1, stage2_pre_dyn, single_b1</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 331.118743 110.032878 
+L 331.118743 128.851753 
+L 78.434273 128.851753 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #333333; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(39.219023 245.323291)">Alur Inferensi per Citra (batch 1):</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(24.182523 251.751209)">• Two-Stage: S1 → NMS/Mask → Crop → S2</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(28.146461 258.184565)">• Single-Stage: Model MTL → NMS/Mask</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(197.040296 173.850304)">Jalur A: Benchmark Komputasi GPU Model Saja (trtexec, 3 sesi)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(213.742366 180.393196)">Mengukur latensi murni GPU pada FP32 vs. FP16:</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(215.068022 186.937472)">Stage 1 (b1), Stage 2 (b80), dan Single-Stage (b1)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(198.464132 232.226207)">Jalur B: Pipeline End-to-End (e2e_bench.py, 33 citra uji Fold 0)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(198.439241 238.7691)">• Warm-up 20 iterasi → latensi 6 tahap (median 5 ulangan/citra)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(199.655194 245.314758)">• Uji kontinu 60 s (FP32 &amp; FP16) + uji termal 10 menit (FP16)</text>
+    <text style="font-size: 5.9px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #111111" transform="translate(191.224647 251.857651)">• Sensor paralel: tegrastats 500 ms (daya INA3221, suhu GPU) + RSS</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 142.924509 188.877478 
+L 153.868307 188.877478 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #333333; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 153.868307 234.951277 
+L 153.868307 179.143577 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #333333; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #004d38" transform="translate(121.033259 300.482065)">Keluaran Evaluasi dan Penilaian Kriteria Sistem (Hard Constraint)</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #004d38" transform="translate(54.866134 306.909983)">• Efisiensi edge: latensi rata-rata &amp; p95 (ms), FPS, daya (W), energi total &amp; dinamis (mJ), suhu GPU (°C), RAM RSS (GB)</text>
+    <text style="font-size: 5.8px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; fill: #004d38" transform="translate(56.749775 313.343339)">• Validasi akurasi &amp; statistik: verifikasi e2e macro-F1 (degradasi FP16 ≤ 0,003) + Wilcoxon signed-rank latensi (α = 0,05)</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 127.336124 73.530748 
+Q 133.542747 73.530748 138.575433 73.530748 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #0072b2; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 134.775433 71.630748 
+L 138.575433 73.530748 
+L 134.775433 75.430748 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #0072b2; stroke: #0072b2; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 264.915294 73.530748 
+Q 271.121916 73.530748 276.154603 73.530748 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #0072b2; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 272.354603 71.630748 
+L 276.154603 73.530748 
+L 272.354603 75.430748 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #0072b2; stroke: #0072b2; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 78.434273 128.851753 
+Q 78.434273 142.776825 78.434273 155.52796 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #333333; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 80.334273 151.72796 
+L 78.434273 155.52796 
+L 76.534273 151.72796 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #333333; stroke: #333333; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <g id="patch_15">
+     <path d="M 176.180367 133.052697 
+L 236.304023 133.052697 
+L 236.304023 124.65081 
+L 176.180367 124.65081 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 6.3px; font-family: 'Times New Roman', 'DejaVu Serif', 'Liberation Serif', serif; text-anchor: middle; fill: #333333" x="206.242195" y="130.307029" transform="rotate(-0 206.242195 130.307029)">SSH / SCP (Tailscale)</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 153.868307 179.143577 
+Q 158.53527 179.076779 162.028418 179.026782 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #555555; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 158.201616 177.18136 
+L 162.028418 179.026782 
+L 158.255999 180.980971 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #555555; stroke: #555555; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 153.868307 234.951277 
+Q 158.53527 234.951277 161.972397 234.951277 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #d55e00; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 158.172397 233.051277 
+L 161.972397 234.951277 
+L 158.172397 236.851277 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #d55e00; stroke: #d55e00; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 144.923369 250.363287 
+Q 154.065521 250.363287 162.14554 250.363287 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke-dasharray: 3.515,1.52; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.95; stroke-linecap: round"/>
+    <path d="M 158.34554 248.463287 
+L 162.14554 250.363287 
+L 158.34554 252.263287 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #0072b2; stroke-dasharray: 3.515,1.52; stroke-dashoffset: 0; stroke: #0072b2; stroke-width: 0.95; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 274.054655 274.263944 
+Q 274.054655 278.752371 274.054655 281.955059 
+" clip-path="url(#pa25063dfce)" style="fill: none; stroke: #009e73; stroke-width: 1.15; stroke-linecap: round"/>
+    <path d="M 275.954655 278.155059 
+L 274.054655 281.955059 
+L 272.154655 278.155059 
+z
+" clip-path="url(#pa25063dfce)" style="fill: #009e73; stroke: #009e73; stroke-width: 1.15; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa25063dfce">
+   <rect x="3.00024" y="12.693865" width="390.849914" height="324.463375"/>
+  </clipPath>
+ </defs>
+</svg>

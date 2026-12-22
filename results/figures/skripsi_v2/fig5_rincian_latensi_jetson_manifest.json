@@ -1,0 +1,33 @@
+{
+  "nama_figur": "fig5_rincian_latensi_jetson",
+  "dibuat_utc": "2026-12-22T13:29:03+00:00",
+  "ukuran_inci": [
+    5.512,
+    3.307
+  ],
+  "ukuran_mm": [
+    140.0,
+    84.0
+  ],
+  "dpi_png": 600,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_rincian_latensi_jetson.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_rincian_latensi_jetson.svg"
+  },
+  "provenansi": {
+    "sumber_data": [
+      "results/jetson_e2e/fp32/ringkasan.json",
+      "results/jetson_e2e/fp16_r2/ringkasan.json",
+      "results/jetson_e2e/fp16_r2/two_stage_pergambar.csv",
+      "results/jetson_e2e/fp16_r2/single_stage_pergambar.csv"
+    ],
+    "transformasi": [
+      "Rata-rata per tahap diambil langsung dari ringkasan.json (n=33 citra uji Fold 0, 5 ulangan median per citra).",
+      "Panel (b) menampilkan seluruh 33 titik mentah tanpa penyaringan dan garis tren linier OLS (ms/sel)."
+    ],
+    "slope_ms_per_sel": {
+      "two_stage_fp16": 0.6366,
+      "single_stage_fp16": 0.3166
+    }
+  }
+}
