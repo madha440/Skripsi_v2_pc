@@ -1,0 +1,32 @@
+{
+  "nama_figur": "fig5_ablasi_mtl_2x2",
+  "dibuat_utc": "2026-12-28T14:27:06+00:00",
+  "ukuran_inci": [
+    6.22,
+    2.992
+  ],
+  "ukuran_mm": [
+    158.0,
+    76.0
+  ],
+  "dpi_png": 600,
+  "berkas": {
+    "png": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_ablasi_mtl_2x2.png",
+    "svg": "C:\\Users\\user\\skripsi_tal_v2\\results\\figures\\skripsi_v2\\fig5_ablasi_mtl_2x2.svg"
+  },
+  "provenansi": {
+    "skrip": "src/viz/buat_fig_ablasi_mtl_2x2.py",
+    "sumber_data": [
+      "results/compare/compare_c12_{plain,headonly,wlossonly}_s{0,1}_summary.csv",
+      "results/compare/compare_c12_s{0,1}_summary.csv",
+      "results/compare/paired_bootstrap_c12_mtl_abl_summary.csv"
+    ],
+    "ringkasan_mean": {
+      "A0_polos": 0.5696,
+      "A1_headonly": 0.5706,
+      "A2_wlossonly": 0.5932,
+      "A3_mtl_penuh": 0.587,
+      "two_stage": 0.6514
+    }
+  }
+}
