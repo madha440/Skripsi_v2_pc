@@ -1,0 +1,24 @@
+# Ablasi MTL A2 (wlossonly): YOLO11n-seg 12 kelas + BCE berbobot (weighted_loss: true) saja, tanpa blok residual (cls_head: false), seed 1
+name: mtl_wlossonly_640_s1_c12
+model: yolo11n-seg.pt
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+epochs: 200
+patience: 50
+batch: 16
+workers: 4
+seed: 1
+eval_conf: 0.001
+eval_iou: 0.7
+
+# Hanya BCE berbobot aktif
+cls_head: false
+cls_mode: extend
+cls_attention: false
+cls_channels: 128
+weighted_loss: true
+class_weight_power: 0.5
+class_weight_max: 10.0
+
+train_args: {}

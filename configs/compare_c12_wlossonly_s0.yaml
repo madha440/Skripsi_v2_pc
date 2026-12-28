@@ -1,0 +1,16 @@
+# Evaluasi 5-fold: Two-stage baseline c12 vs Single-stage A2 (+ BCE berbobot saja), seed 0
+name: compare_c12_wlossonly_s0
+folds_dir: data/chula_v8/folds
+n_folds: 5
+imgsz: 640
+conf_min: 0.01
+nms_iou: 0.7
+max_det: 300
+iou_match: 0.5
+single_agnostic_nms: true
+bootstrap: 1000
+seed: 0
+
+stage1_run: runs/stage1/baseline_640_s0_c12
+stage2_run: runs/stage2/gtjitter_w96_s224_ls01_s0_c12
+single_run: runs/single_stage/mtl_wlossonly_640_s0_c12

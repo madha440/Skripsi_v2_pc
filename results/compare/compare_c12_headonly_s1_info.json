@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-28T20:37:07",
+  "config": {
+    "name": "compare_c12_headonly_s1",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "imgsz": 640,
+    "conf_min": 0.01,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "iou_match": 0.5,
+    "single_agnostic_nms": true,
+    "bootstrap": 1000,
+    "seed": 0,
+    "stage1_run": "runs/stage1/baseline_640_s0_c12",
+    "stage2_run": "runs/stage2/gtjitter_w96_s224_ls01_s1_c12",
+    "single_run": "runs/single_stage/mtl_headonly_640_s1_c12"
+  },
+  "git": {
+    "commit": "7924d7f2cc43ce45c609d81180cac2abe3c2d6b5",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tau": {
+    "two_stage": {
+      "0": 0.35000000000000003,
+      "1": 0.3,
+      "2": 0.4,
+      "3": 0.35000000000000003,
+      "4": 0.35000000000000003
+    },
+    "single_stage": {
+      "0": 0.35000000000000003,
+      "1": 0.25,
+      "2": 0.35000000000000003,
+      "3": 0.25,
+      "4": 0.3
+    }
+  },
+  "ultralytics": "8.4.177"
+}

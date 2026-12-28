@@ -1,0 +1,33 @@
+{
+  "time": "2026-12-28T15:17:48",
+  "config": {
+    "name": "mtl_headonly_640_s0_c12",
+    "model": "yolo11n-seg.pt",
+    "folds_dir": "data/chula_v8/folds",
+    "n_folds": 5,
+    "imgsz": 640,
+    "epochs": 200,
+    "patience": 50,
+    "batch": 16,
+    "workers": 4,
+    "seed": 0,
+    "eval_conf": 0.001,
+    "eval_iou": 0.7,
+    "cls_head": true,
+    "cls_mode": "extend",
+    "cls_attention": false,
+    "cls_channels": 128,
+    "weighted_loss": false,
+    "class_weight_power": 0.5,
+    "class_weight_max": 10.0,
+    "train_args": {}
+  },
+  "git": {
+    "commit": "7924d7f2cc43ce45c609d81180cac2abe3c2d6b5",
+    "dirty": true
+  },
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.177",
+  "gpu": "NVIDIA GeForce RTX 3060"
+}
