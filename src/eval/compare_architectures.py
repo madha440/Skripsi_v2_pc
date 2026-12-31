@@ -109,7 +109,7 @@ def mask_iou(pred, gt, dev):
 class Stage2Clf:
     """Klasifikator Stage 2: jendela tetap di sekitar pusat box, praproses sama persis dengan training."""
 
-    def __init__(self, ckpt_path, dev):
+    def __init__(self, ckpt_path, dev, tta=False):
         import torch
         import torch.nn as nn
         import torchvision
@@ -117,6 +117,9 @@ class Stage2Clf:
         ck = torch.load(ckpt_path, map_location=dev, weights_only=False)
         self.W, self.S, self.dev = ck["cfg"]["window"], ck["cfg"]["input_size"], dev
         self.n = len(ck["classes"])
+        self.tta = tta
+        self.alpha_bg = ck["cfg"].get("alpha_bg", None)
+        self.mask_dilate = int(ck["cfg"].get("mask_dilate", 0))
         backbone = ck["cfg"].get("backbone")  # tidak ada = MobileNetV3-Small torchvision (semua run Stage 2 lama)
         if backbone:
             import timm
@@ -130,15 +133,24 @@ class Stage2Clf:
         m.load_state_dict(ck["state_dict"])
         self.model = m.to(dev).eval()
 
-    def probs(self, img, centers):
+    def probs(self, img, centers, masks=None):
         import torch
 
         W, S = self.W, self.S
         pad = np.pad(img, ((W, W), (W, W), (0, 0)))
         xs = []
-        for cx, cy in centers:
+        for idx, (cx, cy) in enumerate(centers):
             x0, y0 = int(round(cx)) - W // 2 + W, int(round(cy)) - W // 2 + W
             crop = pad[y0:y0 + W, x0:x0 + W]
+            if self.alpha_bg is not None and masks is not None:
+                import cv2
+                mpad = np.pad(masks[idx], ((W, W), (W, W)))
+                mc = mpad[y0:y0 + W, x0:x0 + W]
+                if self.mask_dilate > 0:
+                    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * self.mask_dilate + 1, 2 * self.mask_dilate + 1))
+                    mc = cv2.dilate((mc > 0.5).astype(np.uint8), k, iterations=1).astype(np.float32)
+                w = self.alpha_bg + (1.0 - self.alpha_bg) * mc[..., None]
+                crop = np.clip(crop.astype(np.float32) * w, 0, 255).astype(np.uint8)
             im = Image.fromarray(np.ascontiguousarray(crop)).resize((S, S), Image.Resampling.BILINEAR)
             xs.append((np.asarray(im, dtype=np.float32).transpose(2, 0, 1) / 255.0 - MEAN) / STD)
         if not xs:
@@ -147,7 +159,17 @@ class Stage2Clf:
         with torch.no_grad():
             for i in range(0, len(xs), 256):
                 b = torch.from_numpy(np.stack(xs[i:i + 256])).to(self.dev)
-                out.append(torch.softmax(self.model(b).float(), 1).cpu().numpy())
+                if not self.tta:
+                    out.append(torch.softmax(self.model(b).float(), 1).cpu().numpy())
+                else:
+                    views = [
+                        b,
+                        torch.flip(b, [3]),
+                        torch.rot90(b, 1, [2, 3]),
+                        torch.rot90(b, 3, [2, 3]),
+                    ]
+                    p = sum(torch.softmax(self.model(v).float(), 1) for v in views) / 4.0
+                    out.append(p.cpu().numpy())
         return np.concatenate(out)
 
 
@@ -178,7 +200,8 @@ def run_detector(model_path, paths, cfg, kind, clf, dev):
             else:
                 xy = to_np(r.boxes.xyxy)
                 centers = np.stack([(xy[:, 0] + xy[:, 2]) / 2, (xy[:, 1] + xy[:, 3]) / 2], 1)
-                pr = clf.probs(np.asarray(Image.open(path).convert("RGB")), centers)
+                masks_np = (to_np(r.masks.data) > 0.5).astype(np.float32) if clf.alpha_bg is not None else None
+                pr = clf.probs(np.asarray(Image.open(path).convert("RGB")), centers, masks=masks_np)
                 cls, score = pr.argmax(1), conf * pr.max(1)
         images.append({"name": path.name, "iou": iou.astype(np.float16), "score": score.astype(np.float32),
                        "cls": cls.astype(int), "conf": conf.astype(np.float32), "gt_cls": gt_cls})
@@ -251,10 +274,11 @@ def ap_from(scores, tps, ngt):
     return ap
 
 
-def counts_at(im, tau, nc, thr):
+def counts_at(im, tau, nc, thr, score_key="score"):
     """Vektor hitungan satu gambar pada ambang skor tau: [tp(nc), fp(nc), fn(nc), det(TP,FP,FN), confmat(nc*nc)]."""
-    keep = np.where(im["score"] >= tau)[0]
-    keep = keep[np.argsort(-im["score"][keep], kind="stable")]
+    sc = im[score_key]
+    keep = np.where(sc >= tau)[0]
+    keep = keep[np.argsort(-sc[keep], kind="stable")]
     pcls, gcls = im["cls"][keep], im["gt_cls"]
     m = greedy_match(im["iou"].astype(np.float32)[keep], thr)
     tp, fp, fn, cm = np.zeros(nc), np.zeros(nc), np.zeros(nc), np.zeros((nc, nc))
@@ -307,10 +331,10 @@ def summarize(vec, nc):
     }
 
 
-def choose_tau(images, grid, nc, thr):
+def choose_tau(images, grid, nc, thr, score_key="score"):
     best, best_tau = -1.0, grid[0]
     for tau in grid:
-        f = summarize(sum(counts_at(im, tau, nc, thr) for im in images), nc)["e2e_macro_f1"]
+        f = summarize(sum(counts_at(im, tau, nc, thr, score_key=score_key) for im in images), nc)["e2e_macro_f1"]
         if f > best:
             best, best_tau = f, float(tau)
     return best_tau, best
@@ -385,7 +409,7 @@ def main():
                 if not p.exists():
                     sys.exit(f"Tidak ada {p}")
             print(f"[fold {k}] prediksi two-stage (valid {len(val_p)}, test {len(test_p)} gambar)...")
-            clf = Stage2Clf(s2, dev)
+            clf = Stage2Clf(s2, dev, tta=bool(cfg.get("s2_tta", False)))
             data = {"two_stage": {"val": run_detector(s1, val_p, cfg, "stage1", clf, dev),
                                   "test": run_detector(s1, test_p, cfg, "stage1", clf, dev)}}
             print(f"[fold {k}] prediksi single-stage...")
@@ -393,11 +417,12 @@ def main():
                                     "test": run_detector(ss, test_p, cfg, "single", None, dev)}
             pickle.dump(data, open(cache, "wb"))
 
+        score_key = "conf" if cfg.get("decouple_score", False) else "score"
         for a in ARCHS:
             val, test = data[a]["val"], data[a]["test"]
-            tau, vf1 = choose_tau(val, grid, nc, thr)
+            tau, vf1 = choose_tau(val, grid, nc, thr, score_key=score_key)
             taus[a][k] = tau
-            cnt = np.stack([counts_at(im, tau, nc, thr) for im in test])
+            cnt = np.stack([counts_at(im, tau, nc, thr, score_key=score_key) for im in test])
             counts[a].append(cnt)
             apc = ap_from(*collect_ap(test, nc))
             apg = ap_from(*collect_ap(test, 1, agnostic=True))

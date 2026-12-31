@@ -12,8 +12,11 @@ __pycache__/
 .env
 /exports/tmp_dysample_test*/
 /results/single_stage/smoke_*
+/results/stage2/smoke_*
 /results/single_stage/*_partial.csv
 *.pkl
 *.tar.gz
+*.tegra
+/results/jetson_bench_fp32/*_times.json
 /results/_partial_backup*/
 /exports/jetson_testset_fold0/
